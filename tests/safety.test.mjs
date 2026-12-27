@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test';
 import {
   appendFileSync, copyFileSync, cpSync, existsSync, lstatSync, mkdirSync,
-  mkdtempSync, readFileSync, readdirSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync,
+  mkdtempSync, readFileSync, readdirSync, realpathSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync,
 } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
@@ -111,7 +111,7 @@ test('installs seven owned files with startup references; repeats are unchanged 
   }
   const startup = readFileSync(destinationPath('.agents/skills/anth/SKILL.md'), 'utf8');
   expect(startup).toContain('name: anth');
-  expect(startup).toContain(join(fixture.source, 'README.md').replaceAll('\\', '/'));
+  expect(startup).toContain(realpathSync.native(join(fixture.source, 'README.md')).replaceAll('\\', '/'));
   expect(existsSync(destinationPath('.agents/skills/anth-handoff'))).toBe(false);
 
   const before = snapshot();
@@ -175,7 +175,7 @@ test('a relocated checkout updates references with backups and keeps personal po
   succeed('update', ['--dry-run']);
   expect(snapshot()).toEqual(before);
   succeed('update');
-  expect(readFileSync(startupPath, 'utf8')).toContain(join(movedSource, 'README.md').replaceAll('\\', '/'));
+  expect(readFileSync(startupPath, 'utf8')).toContain(realpathSync.native(join(movedSource, 'README.md')).replaceAll('\\', '/'));
   expect(backupFiles().some(path => readFileSync(path).equals(original))).toBe(true);
   const updated = snapshot();
   succeed('update');
