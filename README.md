@@ -6,8 +6,6 @@
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-# Anth
-
 A lightweight, dependency-free Windows harness for AI coding agents. Anth pairs **portable preferences and startup skills** with a **bounded task controller** that verifies agent edits against real project checks, enforces scope and Git boundaries, and recovers cleanly from interruptions.
 
 **Plain JavaScript on Bun. PowerShell or Git Bash. No package dependencies, Docker, WSL, or cloud services required.**
