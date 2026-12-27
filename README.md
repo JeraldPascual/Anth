@@ -1,4 +1,10 @@
-# Anth
+```text
+┌─────────────────────────────────────────────────────────────────┐
+│    ___    _  _   _____   _  _                                   │
+│   / _ \  | \| | |_   _| | || |  Windows harness for AI agents   │
+│  /_/ \_\ |_|\_|   |_|   |_||_|  Portable skills · Bounded runs  │
+└─────────────────────────────────────────────────────────────────┘
+```
 
 A lightweight, dependency-free Windows harness for AI coding agents. Anth pairs **portable preferences and startup skills** with a **bounded task controller** that verifies agent edits against real project checks, enforces scope and Git boundaries, and recovers cleanly from interruptions.
 
@@ -15,6 +21,15 @@ flowchart LR
     Scope -->|pass| Review[Needs review]
     Review --> Accept[Human acceptance]
 ```
+
+## Typical workflow
+
+1. **Clarify the goal** — give your goals in chat, or run `grill-me` to settle open design choices.
+2. **Spec and decompose** — turn the agreed behavior into a spec and measurable tickets (`to-spec` → `to-tickets`).
+3. **Approve and launch** — approve the tickets, then tell the agent to turn them into `tasks.json` and run `anth run` (with `--approve`).
+4. **Verify and review** — Anth runs fresh attempts, checks file/Git scope and real tests itself, retries within limits, and stops at `needs_review` for human inspection and `anth accept`.
+
+Tiny one-line edits skip the controller and stay in normal chat.
 
 ## Why Anth
 
