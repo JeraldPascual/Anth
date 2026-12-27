@@ -12,11 +12,14 @@ Skills and prompts describe how an agent should work. They cannot independently 
 
 ```mermaid
 flowchart LR
+    Prefs[Personal preferences and skills] --> AGY[AGY implements]
     Owner[Approved task and budgets] --> Anth[Anth controller]
-    Anth --> AGY[AGY implements]
-    AGY --> Checks[Independent project checks]
-    Checks -->|failure within budget| Anth
-    Checks -->|pass| Review[Verified evidence and human review]
+    Anth --> AGY
+    AGY --> Scope[Scope, Git and test checks]
+    Scope -->|fail within budget| Anth
+    Scope -->|limit or drift| Stop[Blocked for inspection]
+    Scope -->|pass| Review[Needs review]
+    Review --> Accept[Human acceptance]
 ```
 
 **Status:** The owner accepted the local Windows/AGY harness MVP on 2026-12-27, with the documented limits. Approved batches run with automatic checks, bounded correction, persistent progress and fresh-session recovery. Both the generated API/UI pilot and the existing-project tooling pilot have owner acceptance. Antigravity and Copilot startup and read-only continuity passed in the tested profiles.
@@ -217,7 +220,7 @@ No background service, scheduled task, external analytics, credential sync, auto
 
 ## Evidence and architecture
 
-The [architecture diagrams](docs/architecture.md) show ownership, instructions, the execution loop, state, recovery and trust boundaries. The [contract reconciliation](docs/target-state.md) maps the proposed `.harness/` layout to existing equivalents: project configuration plus private worktree Git state. Anth does not create duplicate `.harness/` state or copy its engine into projects.
+The [architecture diagrams](docs/architecture.md) show ownership, instructions, the execution loop, state, recovery and trust boundaries. Anth keeps its project configuration in `.anth-project.json` and private execution state under the worktree's Git directory — no duplicate `.harness/` directory or engine copy is placed in target projects.
 
 ```bash
 bun anth.mjs report --project "../my project" --format markdown
@@ -229,7 +232,7 @@ The first command reads existing evidence; the second creates disposable, model-
 
 Three recorded direct-AGY/Anth task pairs passed in both arms; direct AGY was faster in all three. This establishes no general correctness, speed or cost advantage. Parallel speedup, unknown interventions and absent historical measurements are reported as unavailable. Fixtures test the controller, not model performance. The optional live evaluator requires an explicit quota-spending command and was not run during this phase.
 
-The [focused release-hardening review](docs/release-hardening.md) covers HEAD/index drift, complete persisted verification evidence, and verifier recovery after controller death. Older records lacking an index baseline remain readable but stale; review the current Git state and use a new approved verification run rather than silently treating old acceptance as current.
+Release-hardening checks cover HEAD/index drift, complete persisted verification evidence, and verifier recovery after controller death (see [hardening evidence](evaluation/hardening.json) and [tests/audit.test.mjs](tests/audit.test.mjs)). Older records lacking an index baseline remain readable but stale; review the current Git state and use a new approved verification run rather than silently treating old acceptance as current.
 
 ## Contributing
 

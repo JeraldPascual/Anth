@@ -46,7 +46,7 @@ The loop is: preflight → eligible task → fresh bounded AGY attempt → scope
 
 ## Reliability and latest evidence
 
-The three independent findings are resolved in the tested local scope: **A** rejects unauthorized commits/index drift and preserves staged work; **B** rejects incomplete or mismatched persisted proof and preserves invalid bytes before explicit re-verification; **C** persists verifier ownership and reports interrupted controllers, refusing live/unknown processes before stale-lock reclamation. [Release hardening](release-hardening.md) links implementation, regressions and limitations.
+The three independent findings are resolved in the tested local scope: **A** rejects unauthorized commits/index drift and preserves staged work; **B** rejects incomplete or mismatched persisted proof and preserves invalid bytes before explicit re-verification; **C** persists verifier ownership and reports interrupted controllers, refusing live/unknown processes before stale-lock reclamation. See [hardening.json](../evaluation/hardening.json) and [audit.test.mjs](../tests/audit.test.mjs).
 
 Latest native Windows/Bun suite: **81 tests, 565 assertions, zero failures**, including 19 audit regressions. Repeated model-free evaluation: **40/40 expected outcomes**, including 16 deliberately failed/blocked outcomes. Historical generated artifacts match their six-row source. [Evidence JSON](../evaluation/hardening.json) contains commands, receipt hashes and tested-source hashes; [methodology](evaluation.md) separates fixture tests from provider results. There were no fresh AGY model calls during hardening.
 

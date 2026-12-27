@@ -4,7 +4,7 @@ Use [HANDOFF.md](HANDOFF.md) for current state and [development.md](development.
 
 ## Required reliability fixes
 
-**None known from the three independent findings after native validation.** Audit A/B/C are implemented and regression-tested: 81 tests/565 assertions, including 19 focused audit cases; repeated model-free evaluation 40/40 expected outcomes. [Release hardening](release-hardening.md) records the remaining observation/cleanup limits. Reopen a fix only with a new reproduction or failing evidence.
+**None known from the three independent findings after native validation.** Audit A/B/C are implemented and regression-tested: 81 tests/565 assertions, including 19 focused audit cases; repeated model-free evaluation 40/40 expected outcomes. See [hardening.json](../evaluation/hardening.json) and [audit.test.mjs](../tests/audit.test.mjs) for remaining observation/cleanup limits. Reopen a fix only with a new reproduction or failing evidence.
 
 ## C1: Conversational ticket-to-controller pilot
 

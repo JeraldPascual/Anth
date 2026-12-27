@@ -17,7 +17,6 @@ Start at the repository [README](../README.md) for installation and daily usage,
 | [workflow.md](workflow.md) | Proportionate personal development routine across projects, session startup, branch discipline, and planning/review fallbacks |
 | [execution.md](execution.md) | Managed project initialization, `.anth-project.json` check contracts, approved task queues, state recovery, and optional readiness hook |
 | [architecture.md](architecture.md) | System responsibilities, execution loop, authoritative worktree state versus derived reports, and trust boundaries |
-| [target-state.md](target-state.md) | Section-by-section reconciliation mapping conceptual harness contracts to Anth's actual layout and behavior |
 
 ## Skills and agent compatibility
 
@@ -34,5 +33,4 @@ Start at the repository [README](../README.md) for installation and daily usage,
 | --- | --- |
 | [evaluation.md](evaluation.md) | Metric definitions, deterministic model-free fixture reproduction, and optional live comparison methodology |
 | [progress.md](progress.md) | Release gate assessments, local MVP owner acceptance, and milestone validation history |
-| [release-hardening.md](release-hardening.md) | Resolution and regression coverage for independent audit findings on Git scope, persisted proof, and verifier process recovery |
 | [case-study.md](case-study.md) | Sanitized existing-project case study covering noninteractive lint tooling and bounded follow-up review |

@@ -1,6 +1,6 @@
 # Architecture
 
-Anth supplies portable preferences and a bounded reliability layer around existing agents. AGY generates code; Anth decides whether configured checks permit a task to be called verified. Ordinary chat remains ordinary chat. See [execution](execution.md), [evaluation](evaluation.md) and [contract reconciliation](target-state.md).
+Anth supplies portable preferences and a bounded reliability layer around existing agents. AGY generates code; Anth decides whether configured checks permit a task to be called verified. Ordinary chat remains ordinary chat. See [execution](execution.md) and [evaluation](evaluation.md).
 
 ## Responsibilities
 
@@ -184,7 +184,7 @@ flowchart TD
 
 Installer repair and execution recovery remain separate. Invalid JSON, state tampering and unexpected source changes need deliberate reconciliation; there is no automatic destructive repair. See [recovery procedures](execution.md#recovery).
 
-Verifier/agent ownership is checked before reclaiming a stale writer lock. All managed verification phases persist the current PID, while a separate private process receipt covers standalone verification. Controller identity distinguishes running from interrupted status; unknown/reused child identity blocks recovery conservatively. Acceptance validates exact check coverage and revision bindings, not just a saved `passed` label. Incomplete evidence can be preserved and rechecked on explicit resume; unknown legacy Git baselines need new approval. See [release hardening](release-hardening.md).
+Verifier/agent ownership is checked before reclaiming a stale writer lock. All managed verification phases persist the current PID, while a separate private process receipt covers standalone verification. Controller identity distinguishes running from interrupted status; unknown/reused child identity blocks recovery conservatively. Acceptance validates exact check coverage and revision bindings, not just a saved `passed` label. Incomplete evidence can be preserved and rechecked on explicit resume; unknown legacy Git baselines need new approval. See [hardening evidence](../evaluation/hardening.json).
 
 ## Native swarm
 
