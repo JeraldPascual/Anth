@@ -47,25 +47,27 @@ Installation copies seven owned files under your user home directory (managed by
 
 To run `anth` from any directory, add `%USERPROFILE%\.anth\bin` to your **User PATH** and reopen your terminal. Anth never edits `PATH`, shell profiles, global agent settings, or credentials.
 
+Without adding `%USERPROFILE%\.anth\bin` to PATH, use `bun "<path-to-Anth>\anth.mjs"` in place of `anth` in the examples below.
+
 ## Using the controller
 
 Initialize a Git repository once when you want managed verification or bounded task batches:
 
 ```bash
-anth init --project "../my-project" --dry-run
-anth init --project "../my-project"
+bun anth.mjs init --project "../my-project" --dry-run
+bun anth.mjs init --project "../my-project"
 # Review .anth-project.json (commands, protectedPaths, signingRequired)
-anth init --project "../my-project" --approve-checks
-anth verify --project "../my-project"
+bun anth.mjs init --project "../my-project" --approve-checks
+bun anth.mjs verify --project "../my-project"
 ```
 
 Run an approved task queue (see [docs/execution.md](docs/execution.md) for the queue schema and budgets):
 
 ```bash
-anth run --project "../my-project" --tasks "../my-project/tasks.json" --branch fix/example --approve
-anth status --project "../my-project"
-anth report --project "../my-project" --format markdown
-anth accept --project "../my-project" --approve
+bun anth.mjs run --project "../my-project" --tasks "../my-project/tasks.json" --branch fix/example --approve
+bun anth.mjs status --project "../my-project"
+bun anth.mjs report --project "../my-project" --format markdown
+bun anth.mjs accept --project "../my-project" --approve
 ```
 
 ## Key commands
