@@ -1,0 +1,5 @@
+{
+  "note": "Documentation only; anth.mjs accepts CLI flags, not this file. Keep personal notes in anth.local.json.",
+  "destinationExample": "<temporary directory or current user home>",
+  "vscodeProfile": "<profile selected in VS Code>"
+}

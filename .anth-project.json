@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "projectId": "fe106057-14cb-4cdb-8ccb-640795cb7f41",
+  "checksApproved": true,
+  "signingRequired": true,
+  "protectedPaths": [
+    ".anth-project.json",
+    ".github/workflows/test.yml",
+    "evaluation/evaluate.mjs",
+    "evaluation/scenarios.mjs",
+    "evaluation/observed.json",
+    "evaluation/hardening.json",
+    "evaluation/handoff.json"
+  ],
+  "checks": [
+    {
+      "id": "test",
+      "command": "bun",
+      "args": [
+        "test",
+        "--timeout",
+        "30000"
+      ],
+      "cwd": ".",
+      "timeoutMs": 270000,
+      "required": true
+    },
+    {
+      "id": "observed-artifacts",
+      "command": "bun",
+      "args": [
+        "evaluation/evaluate.mjs",
+        "--render-observed",
+        "--check"
+      ],
+      "cwd": ".",
+      "timeoutMs": 30000,
+      "required": true
+    }
+  ]
+}

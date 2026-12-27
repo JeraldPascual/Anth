@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent audit findings A/B/C; local release hardening only",
+  "platform": {
+    "os": "win32",
+    "release": "10.0.22000",
+    "bun": "1.4.5"
+  },
+  "tests": {
+    "passed": 81,
+    "failed": 0,
+    "assertions": 565,
+    "auditCasesPassed": 19,
+    "command": "bun test ./tests/policy.test.mjs ./tests/project.test.mjs ./tests/safety.test.mjs ./tests/evaluation.test.mjs ./tests/audit.test.mjs --timeout 30000",
+    "receipt": {
+      "alias": "private-native-audit-test-log",
+      "sha256": "73a2203563febaf06ef3fdbec13c49c4dd633faa60b1d46d5072c858bd7d784f"
+    }
+  },
+  "modelFreeEvaluation": {
+    "trials": 40,
+    "expectedOutcomes": 40,
+    "repetitions": [
+      1,
+      2
+    ],
+    "retainedFailedOrBlockedOutcomes": 16,
+    "command": "bun evaluation/evaluate.mjs --fixtures --repeat 2",
+    "receipt": {
+      "alias": "private-hardening-evaluation",
+      "sha256": "2a49e9db375ec9b6391983afed2e8c2d06590a9eba7ab355c6bd03a67cc9e38c"
+    }
+  },
+  "historicalLiveEvidence": {
+    "rows": 6,
+    "sha256": "765a1e48ff5036f4183955083d86f8a1983ce676ebd94fd2b7bb28f3d7a3b0d7",
+    "rerun": false,
+    "generatedArtifactsMatch": true
+  },
+  "testedSources": {
+    "anth.mjs": "454f17de34f876083ed9f1019d69eff092f82a3d8515435e9ccf03e9b4533647",
+    "lib/local.mjs": "33c00c6801dc582dda6112f95f465aa2aa98b743dc3d11e29ca6c6094e4058d4",
+    "lib/process.mjs": "1d18e39b319de03aa11b6470e564947802734b9d49db0516a285699631785517",
+    "lib/project.mjs": "44817fb13c3f3e21528dd44df6dab4fb4b5e6523d621578e288eb919fe869a29",
+    "lib/run.mjs": "a323511e3441e528dacf51f5949877d48b80cfcfdd5b8afe107138f0b358d784",
+    "lib/commands.mjs": "de9b22ab3b5a3b942bef2c446b0ed0b87c3bc21e7a8959db337f00c0818697bd",
+    "lib/events.mjs": "eae3b4545f24eca09540d6d39aa14ca0cd3e71a9cb6c459d1ea7b6704d8e701c",
+    "lib/report.mjs": "3ba6d86f4f3b2d32ed7c50dd6f147c13020322da80b86ef6e4225efc15b6dcbb",
+    "lib/metrics.mjs": "c4b89d1d394774b730d64da301baa522e7faea9dc16fba3a777f6ffa94fdd6ca",
+    "lib/agy.mjs": "f6b38e22154640c78ced6efd60c06a710b39d3ca58e6ec000979cf6c91d115a5",
+    "lib/agy-hook.mjs": "c88eb68465c288db3992d11da1b8d81a10f908640f81402f81a24db8d7e9a1fc",
+    "lib/policy.mjs": "4b32f699e983b6339d55f9f1d30185218bc8b06f9c0c366ca0825bbd0635f6cc",
+    "tests/audit.test.mjs": "545b03cc4b8ba9a10ebb28ee37660c847cd31f0457f1abf4742928a649b304a9"
+  },
+  "limitations": [
+    "Native initial crash probe observed verifier exit with Bun controller; surviving-orphan refusal uses a separate controlled live-process receipt.",
+    "No new AGY provider calls, remote CI, second-device restore or OS containment validation.",
+    "PID uncertainty blocks recovery conservatively; no automatic termination by stale PID.",
+    "Transient Git mutations, external effects, spawn-to-record crash windows and arbitrary detached descendants are not contained.",
+    "Receipt hashes provide local traceability; original private logs/workspaces are not published."
+  ]
+}

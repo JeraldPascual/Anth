@@ -1,0 +1,11 @@
+{
+  "anth-readiness": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "bun \"<absolute Anth checkout>/lib/agy-hook.mjs\" \"<absolute project directory>\"",
+        "timeout": 15
+      }
+    ]
+  }
+}

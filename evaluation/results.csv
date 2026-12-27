@@ -1,0 +1,7 @@
+"id","scenario","arm","evidenceKind","model","approvedTasks","verifiedTasks","elapsedMs","totalTokens","invocations","status","expectationsMet"
+"recorded-search-direct","search","direct","live","gemini-4-hydrogen-low","1","1","19068","7763","1","responded",""
+"recorded-search-anth","search","anth","live","gemini-4-hydrogen-low","1","1","23992","8035","1","needs_review",""
+"recorded-pagination-anth","pagination","anth","live","gemini-4-hydrogen-low","1","1","26839","25580","1","needs_review",""
+"recorded-pagination-direct","pagination","direct","live","gemini-4-hydrogen-low","1","1","22024","9882","1","responded",""
+"recorded-web-filter-direct","web-filter","direct","live","gemini-4-hydrogen-low","1","1","23680","8194","1","responded",""
+"recorded-web-filter-anth","web-filter","anth","live","gemini-4-hydrogen-low","1","1","50726","34343","1","needs_review",""

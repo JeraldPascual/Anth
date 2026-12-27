@@ -1,0 +1,15 @@
+anth.local.json
+.anth/
+.local/
+.scratch/
+docs/prompts/
+*.handoff.md
+HANDOFF.md
+!docs/HANDOFF.md
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+auth.json
+credentials*.json

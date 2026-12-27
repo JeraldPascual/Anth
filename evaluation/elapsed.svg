@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="324" role="img" aria-labelledby="title desc">
+<title id="title">Observed elapsed time</title><desc id="desc">Small recorded live cases, milliseconds. Not a general performance benchmark.</desc>
+<rect width="100%" height="100%" fill="white"/><g font-family="system-ui,sans-serif" font-size="13" fill="#172033"><text x="20" y="28" font-size="18">Recorded live cases — elapsed milliseconds</text>
+<text x="20" y="65">search / direct</text><rect x="290" y="49" width="154.12" height="22" fill="#596577"/><text x="715" y="65">19068</text>
+<text x="20" y="103">search / anth</text><rect x="290" y="87" width="193.92" height="22" fill="#285ab5"/><text x="715" y="103">23992</text>
+<text x="20" y="141">pagination / anth</text><rect x="290" y="125" width="216.93" height="22" fill="#285ab5"/><text x="715" y="141">26839</text>
+<text x="20" y="179">pagination / direct</text><rect x="290" y="163" width="178.01" height="22" fill="#596577"/><text x="715" y="179">22024</text>
+<text x="20" y="217">web-filter / direct</text><rect x="290" y="201" width="191.40" height="22" fill="#596577"/><text x="715" y="217">23680</text>
+<text x="20" y="255">web-filter / anth</text><rect x="290" y="239" width="410.00" height="22" fill="#285ab5"/><text x="715" y="255">50726</text>
+<text x="20" y="308">Both arms already loaded personal Anth preferences. See evaluation limitations.</text></g></svg>

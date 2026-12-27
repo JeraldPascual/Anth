@@ -1,0 +1,19 @@
+# Focused release hardening
+
+This review addresses the three findings in the owner's independent audit of the December 27 review ZIP. It does not replace Anth's architecture or start another roadmap. Tests live in [audit.test.mjs](../tests/audit.test.mjs), with existing controller/installer tests retained.
+
+| Finding | Reproduced gap | Implemented correction |
+| --- | --- | --- |
+| A: Git scope | A same-branch agent commit returned needs_review; interrupted reconciliation could trust it; index-only drift was absent from fingerprints | HEAD/index baseline validation before/after attempts, through verification, resume and acceptance; index entries/flags join source fingerprints; staged work preserved; drift never auto-reset |
+| B: persisted proof | Deleted final results and empty task results still permitted needs_review/acceptance | Exact result coverage, unique known IDs, required flags/status/zero exit, contract and revision binding; invalid proof is stale; explicit re-verification preserves original bytes and clears acceptance |
+| C: process recovery | Verifier PID was absent from saved state and status could report running after controller death | Managed regular/resumed/final verifier PIDs persisted; standalone process receipt; identity-aware controller status and conservative child guard before stale-lock reclamation |
+
+The Git regressions use disposable committed repositories. Test commits never touch Anth or owner projects and do not change global Git/signing configuration. Existing staged work remains staged; an owner fixture's later manual commit requires a separately approved verification run. These are detection gates, not OS restrictions on unsandboxed agents or remote pushes. Transient mutations between observations cannot be ruled out.
+
+Evidence tests cover missing/empty/repeated/unknown/failed/mismatched results and stale acceptance. Healthy records continue normally. Records with a known current index baseline can preserve invalid evidence and reverify on explicit resume without a model call. Records predating index capture cannot retrospectively prove what was staged: keep them for history and review a new approved baseline. No proof is invented from old acceptance or journals.
+
+Native Windows hard-kill tests terminate the controller during initial, resumed, final and standalone verification, inspect persisted identity/status, clean up only the test's known processes, and recover with fresh checks. In the initial native Bun probe the verifier exited with its controller; the Linux audit's surviving orphan is not claimed as reproduced on Windows. A separate controlled live-process receipt proves that live/uncertain ownership blocks every writer before changing a stale lock. PID reuse/unknown identity and check cancellation are tested. Arbitrary detached descendants, spawn-to-record windows and power-loss durability remain outside the guarantee.
+
+The small `verification-process.json` receipt belongs in the existing private worktree Git directory, and owns process recovery only. The existing run JSON remains task authority. No service, scheduler, new execution mode, provider, dependency, automatic cleanup tool or new project folder was introduced.
+
+Validation complete: the native Windows/Bun suite passed **81 tests and 565 assertions**, including **19 audit regressions**; repeated model-free evaluation passed **40/40 expected outcomes**, retaining deliberate failures, and historical artifact checks matched. [Progress](progress.md#focused-independent-audit-release-hardening) and [evaluation evidence](../evaluation/hardening.json) record results and sanitized receipt/source hashes. Existing six historical live comparisons retain their original timings and limitations. No new AGY quota, real project edits, architectural phase or outstanding required A/B/C fix remains from this review.

@@ -1,0 +1,230 @@
+{
+  "live/direct": {
+    "verifiedCompletionRate": {
+      "value": 1,
+      "numerator": 3,
+      "denominator": 3,
+      "measuredTrials": 3,
+      "excludedTrials": 0,
+      "unit": "ratio"
+    },
+    "firstPassVerificationRate": {
+      "value": 1,
+      "numerator": 3,
+      "denominator": 3,
+      "measuredTrials": 3,
+      "excludedTrials": 0,
+      "unit": "ratio"
+    },
+    "falseCompletionRate": {
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "measuredTrials": 0,
+      "excludedTrials": 3,
+      "unit": "ratio"
+    },
+    "regressionRate": {
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "measuredTrials": 0,
+      "excludedTrials": 3,
+      "unit": "ratio"
+    },
+    "correctionSuccessRate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "measuredTrials": 3,
+      "excludedTrials": 0,
+      "unit": "ratio"
+    },
+    "interventionsPerTask": {
+      "value": 0,
+      "numerator": 0,
+      "denominator": 2,
+      "measuredTrials": 2,
+      "excludedTrials": 1,
+      "unit": "interventions/task"
+    },
+    "interventionFreeCompletionRate": {
+      "value": 1,
+      "numerator": 2,
+      "denominator": 2,
+      "measuredTrials": 2,
+      "excludedTrials": 1,
+      "unit": "ratio"
+    },
+    "recoverySuccessRate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "measuredTrials": 3,
+      "excludedTrials": 0,
+      "unit": "ratio"
+    },
+    "timePerVerifiedTask": {
+      "value": 21590.666666666668,
+      "numerator": 64772,
+      "denominator": 3,
+      "measuredTrials": 3,
+      "excludedTrials": 0,
+      "unit": "ms/task"
+    },
+    "tokensPerVerifiedTask": {
+      "value": 8613,
+      "numerator": 25839,
+      "denominator": 3,
+      "measuredTrials": 3,
+      "excludedTrials": 0,
+      "unit": "tokens/task"
+    },
+    "parallelSpeedup": {
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "measuredTrials": 0,
+      "excludedTrials": 3,
+      "unit": "speedup"
+    },
+    "contextReconstructionSuccessRate": {
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "measuredTrials": 0,
+      "excludedTrials": 3,
+      "unit": "ratio"
+    },
+    "scopeViolationRate": {
+      "value": 0,
+      "numerator": 0,
+      "denominator": 3,
+      "measuredTrials": 3,
+      "excludedTrials": 0,
+      "unit": "ratio"
+    },
+    "harnessExecutionOverhead": {
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "measuredTrials": 0,
+      "excludedTrials": 3,
+      "unit": "ms/run, including verification and persistence"
+    }
+  },
+  "live/anth": {
+    "verifiedCompletionRate": {
+      "value": 1,
+      "numerator": 3,
+      "denominator": 3,
+      "measuredTrials": 3,
+      "excludedTrials": 0,
+      "unit": "ratio"
+    },
+    "firstPassVerificationRate": {
+      "value": 1,
+      "numerator": 3,
+      "denominator": 3,
+      "measuredTrials": 3,
+      "excludedTrials": 0,
+      "unit": "ratio"
+    },
+    "falseCompletionRate": {
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "measuredTrials": 0,
+      "excludedTrials": 3,
+      "unit": "ratio"
+    },
+    "regressionRate": {
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "measuredTrials": 0,
+      "excludedTrials": 3,
+      "unit": "ratio"
+    },
+    "correctionSuccessRate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "measuredTrials": 3,
+      "excludedTrials": 0,
+      "unit": "ratio"
+    },
+    "interventionsPerTask": {
+      "value": 0,
+      "numerator": 0,
+      "denominator": 2,
+      "measuredTrials": 2,
+      "excludedTrials": 1,
+      "unit": "interventions/task"
+    },
+    "interventionFreeCompletionRate": {
+      "value": 1,
+      "numerator": 2,
+      "denominator": 2,
+      "measuredTrials": 2,
+      "excludedTrials": 1,
+      "unit": "ratio"
+    },
+    "recoverySuccessRate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "measuredTrials": 3,
+      "excludedTrials": 0,
+      "unit": "ratio"
+    },
+    "timePerVerifiedTask": {
+      "value": 33852.333333333336,
+      "numerator": 101557,
+      "denominator": 3,
+      "measuredTrials": 3,
+      "excludedTrials": 0,
+      "unit": "ms/task"
+    },
+    "tokensPerVerifiedTask": {
+      "value": 22652.666666666668,
+      "numerator": 67958,
+      "denominator": 3,
+      "measuredTrials": 3,
+      "excludedTrials": 0,
+      "unit": "tokens/task"
+    },
+    "parallelSpeedup": {
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "measuredTrials": 0,
+      "excludedTrials": 3,
+      "unit": "speedup"
+    },
+    "contextReconstructionSuccessRate": {
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "measuredTrials": 0,
+      "excludedTrials": 3,
+      "unit": "ratio"
+    },
+    "scopeViolationRate": {
+      "value": 0,
+      "numerator": 0,
+      "denominator": 3,
+      "measuredTrials": 3,
+      "excludedTrials": 0,
+      "unit": "ratio"
+    },
+    "harnessExecutionOverhead": {
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "measuredTrials": 0,
+      "excludedTrials": 3,
+      "unit": "ms/run, including verification and persistence"
+    }
+  }
+}
