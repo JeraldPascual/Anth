@@ -22,13 +22,10 @@ Use [HANDOFF.md](HANDOFF.md) for current state and [development.md](development.
 
 ## P1: Public alpha preparation
 
-**Category:** publication decisions/documentation. **Priority:** only when publication is requested. **Status:** waiting for owner decisions; not a core runtime blocker.
+**Category:** publication decisions/documentation. **Status:** baseline complete on GitHub ([JeraldPascual/Anth](https://github.com/JeraldPascual/Anth)).
 
-- Objective: review the exact public-file set, choose a license, and prepare a focused signed commit/PR according to the owner's policy.
-- Files: [README](../README.md), [.gitignore](../.gitignore), [progress](progress.md), prompt inputs, future owner-selected license, [CI workflow](../.github/workflows/test.yml).
-- Dependencies: explicit commit/publication authorization, Git author identity (`user.name` / `user.email`), and signing classification (`signingRequired: true` in [.anth-project.json](../.anth-project.json)); all files are currently untracked, so `git diff` alone is insufficient. Prompt inputs (`docs/prompts/`) and `.local/` are excluded by [.gitignore](../.gitignore); review actual staging before committing.
-- Acceptance: no private inputs/paths/secrets, source/evidence links intact, current native checks recorded, public capability claims match evidence. No architecture reorganization unless a specific problem demands it.
-- Verification: explicit file inventory, secret-pattern/manual review, staged diff when authorized, relevant tests. After authorized publication, observe Windows CI and separately configure/test merge rules if requested; workflow existence is not enforcement.
+- Outcome: public `main` branch published with an SSH-signed root commit (`e191b16`), the [MIT License](../LICENSE), tracked public source/documentation, and passing Windows GitHub Actions CI ([.github/workflows/test.yml](../.github/workflows/test.yml)). Prompt inputs (`docs/prompts/`) and `.local/` remain excluded by [.gitignore](../.gitignore).
+- Optional follow-up: configure and test GitHub branch-protection/merge rules on `main` if desired; workflow existence alone is not enforcement.
 
 ## I1: Profile and portability validation
 

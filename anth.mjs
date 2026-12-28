@@ -28,6 +28,7 @@ function parseArguments(argumentsList) {
   let destination = homedir();
   let dryRun = false;
   let clearStaleLock = false;
+  if (flags.includes('--help') || flags.includes('-h')) return { command: 'help' };
   for (let index = 0; index < flags.length; index++) {
     const flag = flags[index];
     if (flag === '--dry-run') {
