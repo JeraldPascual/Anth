@@ -195,7 +195,7 @@ async function crashVerifier(phase) {
   const directory = stateDirectory(fixture.root); mkdirSync(directory, { recursive: true });
   const marker = join(directory, 'verifier-pid.json'), counter = join(directory, 'check-count');
   const hangAt = phase === 'final' ? 2 : 1;
-  writeFileSync(join(fixture.root, 'check.cjs'), `const fs=require('fs');const counter=${JSON.stringify(counter)};const n=fs.existsSync(counter)?Number(fs.readFileSync(counter,'utf8'))+1:1;fs.writeFileSync(counter,String(n));if(n===${hangAt}){fs.writeFileSync(${JSON.stringify(marker)},JSON.stringify({pid:process.pid}));setInterval(()=>{},1000);}else process.exit(require('./src.cjs').value===1?0:1);\n`);
+  writeFileSync(join(fixture.root, 'check.cjs'), `const fs=require('fs');const counter=${JSON.stringify(counter)};const n=fs.existsSync(counter)?Number(fs.readFileSync(counter,'utf8'))+1:1;fs.writeFileSync(counter,String(n));if(n===${hangAt}){const tmp=${JSON.stringify(marker + '.tmp')};fs.writeFileSync(tmp,JSON.stringify({pid:process.pid}));fs.renameSync(tmp,${JSON.stringify(marker)});setInterval(()=>{},1000);}else process.exit(require('./src.cjs').value===1?0:1);\n`);
   if (phase === 'resume') await expect(runManaged(options(), async () => { fix(); throw new Error('Interrupted before checks'); })).rejects.toThrow();
   const driver = join(fixture.base, 'controller.mjs');
   const runModule = pathToFileURL(join(repository, 'lib/run.mjs')).href;
