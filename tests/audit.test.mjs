@@ -4,7 +4,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { atomicJson, processAlive, processIdentity, processIdentityAlive, readJson } from '../lib/local.mjs';
+import { acquireLock, atomicJson, processAlive, processIdentity, processIdentityAlive, readJson } from '../lib/local.mjs';
 import { git, stateDirectory, workingTree } from '../lib/project.mjs';
 import { acceptRun, projectStatus, runManaged } from '../lib/run.mjs';
 
@@ -290,4 +290,11 @@ test('audit C: cancellation during a native verifier clears confirmed child owne
     await until(() => processAlive(pid) === false, 'canceled verifier exits');
     expect(existsSync(join(directory, 'run.lock'))).toBe(false);
   } finally { cancellation.abort(); await running.catch(() => {}); }
+});
+
+test('audit C: an existing lock error names the owner and the recovery command', () => {
+  const directory = stateDirectory(fixture.root); mkdirSync(directory, { recursive: true });
+  atomicJson(join(directory, 'run.lock'), { version: 1, pid: 4242, token: 'fixture-owner', startedAt: '2026-12-28T00:00:00.000Z' });
+  expect(() => acquireLock(join(directory, 'run.lock'))).toThrow('owner PID 4242, started 2026-12-28T00:00:00.000Z');
+  expect(() => acquireLock(join(directory, 'run.lock'))).toThrow('anth verify --project <dir> --clear-stale-lock');
 });
