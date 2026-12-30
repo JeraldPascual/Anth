@@ -14,7 +14,7 @@ Use `bun anth.mjs` from the checkout, or the quoted absolute entry-point path fr
 | `repair` | Same preview/destination options plus `--clear-stale-lock`; installer rollback only |
 | `policy` | Read existing local policy; changes use `--allow-elevated` or `--disallow-elevated`, `--execution supervised\|unsandboxed`, `--dry-run`, `--destination DIR` |
 | `init` | `--project DIR`, `--dry-run`, `--approve-checks`; resolves enclosing Git root, preserves configuration/instructions |
-| `run` | `--project DIR --tasks FILE --approve`; optional `--branch fix/name`, `--allow-dirty`, `--execution`, `--model`, budgets below |
+| `run` | `--project DIR --tasks FILE --approve`; optional `--branch fix/name`, `--allow-dirty`, `--execution`, `--model`, `--trace [off\|on-failure\|always]` (default `on-failure`; bare `--trace` = `always`), budgets below |
 | `resume` | `--project DIR`, optionally `--clear-stale-lock`; saved approval/model/mode/budgets constrain continuation |
 | `verify` | `--project DIR`, optionally `--clear-stale-lock` after reviewed cleanup; diagnostic required checks, no task acceptance |
 | `status`, `report` | `--project DIR`; read-only status; `report --format json\|markdown\|csv` gives projected events/metrics; default report retains status JSON |
