@@ -4,7 +4,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { atomicJson, processAlive, processIdentity, processIdentityAlive, readJson } from '../lib/local.mjs';
+import { acquireLock, atomicJson, processAlive, processIdentity, processIdentityAlive, PROJECT_LOCK_RECOVERY_HINT, readJson } from '../lib/local.mjs';
 import { git, stateDirectory, workingTree } from '../lib/project.mjs';
 import { acceptRun, projectStatus, runManaged } from '../lib/run.mjs';
 
@@ -290,4 +290,20 @@ test('audit C: cancellation during a native verifier clears confirmed child owne
     await until(() => processAlive(pid) === false, 'canceled verifier exits');
     expect(existsSync(join(directory, 'run.lock'))).toBe(false);
   } finally { cancellation.abort(); await running.catch(() => {}); }
+});
+
+test('audit C: an existing lock error names the owner and the recovery command', () => {
+  const directory = stateDirectory(fixture.root); mkdirSync(directory, { recursive: true });
+  atomicJson(join(directory, 'run.lock'), { version: 1, pid: 4242, token: 'fixture-owner', startedAt: '2026-12-28T00:00:00.000Z' });
+  expect(() => acquireLock(join(directory, 'run.lock'), false, PROJECT_LOCK_RECOVERY_HINT)).toThrow('owner PID 4242, started 2026-12-28T00:00:00.000Z');
+  expect(() => acquireLock(join(directory, 'run.lock'), false, PROJECT_LOCK_RECOVERY_HINT)).toThrow('anth verify --project <dir> --clear-stale-lock');
+  expect(() => acquireLock(join(directory, 'run.lock'), false, PROJECT_LOCK_RECOVERY_HINT)).toThrow('anth resume --project <dir> --clear-stale-lock');
+});
+
+test('audit C: the default lock recovery hint is the repair command for the personal lock', () => {
+  const directory = stateDirectory(fixture.root); mkdirSync(directory, { recursive: true });
+  atomicJson(join(directory, 'lock'), { version: 1, pid: 4243, token: 'fixture-owner', startedAt: '2026-12-28T00:00:00.000Z' });
+  expect(() => acquireLock(join(directory, 'lock'))).toThrow('owner PID 4243, started 2026-12-28T00:00:00.000Z');
+  expect(() => acquireLock(join(directory, 'lock'))).toThrow('anth repair --clear-stale-lock');
+  expect(() => acquireLock(join(directory, 'lock'))).not.toThrow('anth verify');
 });
