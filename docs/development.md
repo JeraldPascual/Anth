@@ -27,7 +27,7 @@ Budgets: `--max-tasks` (3), `--max-attempts` (3 including first attempt), `--max
 ## From approved ticket to controller
 
 1. Use Grill Me/spec/tickets only when the task warrants them. Keep local planning local; some external skill defaults publish issues or commit. Owner instructions override those defaults.
-2. Translate **approved** behavior into a reviewed snapshot: stable ID/title, measurable acceptance, allowed paths, existing check IDs and dependencies. Anth has no automatic natural-language compiler. Freeze meaningful tests separately before executing the implementation task; protect verification definitions.
+2. Translate **approved** behavior into a reviewed snapshot: stable ID/title, measurable acceptance, allowed paths, existing check IDs and dependencies. Use `anth plan --tickets <file-or-dir>` for structured Markdown tickets (`pocock:to-tickets` or H2 format); there is still no prose-guessing compiler for unstructured specs. Freeze meaningful tests separately before executing the implementation task; protect verification definitions.
 3. Preview/init the selected Git repository, review `.anth-project.json`, then approve its command contract. Avoid initializing the Anth checkout merely to prove startup.
 
 ```bash
