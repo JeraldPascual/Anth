@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -11,7 +11,7 @@ const anthEntry = resolve(import.meta.dir, '..', 'anth.mjs');
 const tempDirs = [];
 
 function createFixtureProject() {
-  const container = mkdtempSync(join(tmpdir(), 'anth-spawn-'));
+  const container = realpathSync.native(mkdtempSync(join(tmpdir(), 'anth-spawn-')));
   const root = join(container, 'repo');
   mkdirSync(root, { recursive: true });
   tempDirs.push(container);
