@@ -14,6 +14,7 @@ Use `bun anth.mjs` from the checkout, or the quoted absolute entry-point path fr
 | `repair` | Same preview/destination options plus `--clear-stale-lock`; installer rollback only |
 | `policy` | Read existing local policy; changes use `--allow-elevated` or `--disallow-elevated`, `--execution supervised\|unsandboxed`, `--dry-run`, `--destination DIR` |
 | `init` | `--project DIR`, `--dry-run`, `--approve-checks`; resolves enclosing Git root, preserves configuration/instructions |
+| `plan` | `--project DIR --tickets FILE_OR_DIR`; optional `--paths`, `--checks`, `--dry-run`, `--out FILE --approve [--overwrite]`; deterministically compiles Markdown tickets into a schema-valid v1 `tasks.json` |
 | `spawn` | `--project DIR --branch fix\|feature/name`; optional `--worktree DIR`, `--base REF`, `--tasks FILE`, `--run`, `--dry-run`, `--approve`; creates an isolated linked Git worktree outside the main checkout |
 | `run` | `--project DIR --tasks FILE --approve`; optional `--branch fix/name`, `--allow-dirty`, `--execution`, `--model`, `--trace [off\|on-failure\|always]` (default `on-failure`; bare `--trace` = `always`), budgets below |
 | `resume` | `--project DIR`, optionally `--clear-stale-lock`; saved approval/model/mode/budgets constrain continuation |
@@ -21,7 +22,7 @@ Use `bun anth.mjs` from the checkout, or the quoted absolute entry-point path fr
 | `status`, `report` | `--project DIR`; read-only status (optional `--format json` on `status`); `report --format json\|markdown\|csv` gives projected events/metrics; default report retains status JSON |
 | `accept` | `--project DIR --approve`; explicit owner acceptance only after current verified proof |
 
-Budgets: `--max-tasks` (3), `--max-attempts` (3 including first attempt), `--max-invocations` (9), `--attempt-timeout-ms` (300000), `--total-timeout-ms` (1800000 including downtime). Optional `--max-observed-tokens N` gates another invocation from returned valid totals; it is not a billing cap and an active call may overshoot. No run dry-run/plan compiler, interactive task wizard, automatic skill installer or cancel command is implemented. Use Ctrl+C for current owned work. Project commands other than init expect the actual root when invoked from elsewhere.
+Budgets: `--max-tasks` (3), `--max-attempts` (3 including first attempt), `--max-invocations` (9), `--attempt-timeout-ms` (300000), `--total-timeout-ms` (1800000 including downtime). Optional `--max-observed-tokens N` gates another invocation from returned valid totals; it is not a billing cap and an active call may overshoot. No run dry-run, interactive task wizard, automatic skill installer or cancel command is implemented. Use Ctrl+C for current owned work. Project commands other than init expect the actual root when invoked from elsewhere.
 
 ## From approved ticket to controller
 
