@@ -11,25 +11,28 @@ A lightweight, dependency-free Windows harness for AI coding agents. Anth pairs 
 **Plain JavaScript on Bun. PowerShell or Git Bash. No package dependencies, Docker, WSL, or cloud services required.**
 
 ```mermaid
-flowchart LR
-    Prefs[Personal preferences and skills] --> AGY[AGY implements]
-    Owner[Approved task and budgets] --> Anth[Anth controller]
-    Anth --> AGY
-    AGY --> Scope[Scope, Git and test checks]
-    Scope -->|fail within budget| Anth
-    Scope -->|limit or drift| Stop[Blocked for inspection]
-    Scope -->|pass| Review[Needs review]
-    Review --> Accept[Human acceptance]
+flowchart TD
+    Idea["Goal & tickets (grill-me → to-spec → to-tickets)"] --> Plan["anth plan --tickets (validate paths & deps)"]
+    Plan --> Worktree["anth spawn (optional isolated worktree)"]
+    Worktree --> Run["anth run --approve --trace (bounded loop)"]
+    Prefs["Preferences, /anth skill & post-compact hook"] -.-> Run
+    Run --> Checks{"Scope, Git & real checks"}
+    Checks -->|"fail within budget (trace saved)"| Run
+    Checks -->|"limit or drift (trace saved)"| Blocked["Blocked for inspection"]
+    Checks -->|pass| Review["needs_review (report + docsHint)"]
+    Review --> Accept["Human review & anth accept --approve"]
 ```
 
 ## Typical workflow
 
 1. **Clarify the goal** — give your goals in chat, or run `grill-me` to settle open design choices.
 2. **Spec and decompose** — turn the agreed behavior into a spec and measurable tickets (`to-spec` → `to-tickets`).
-3. **Approve and launch** — approve the tickets, then tell the agent to turn them into `tasks.json` and run `anth run` (with `--approve`).
-4. **Verify and review** — Anth runs fresh attempts, checks file/Git scope and real tests itself, retries within limits, and stops at `needs_review` for human inspection and `anth accept`.
+3. **Compile and approve** — the agent runs `anth plan --tickets <path> --dry-run`, shows you the preview, and writes `tasks.json` once you approve (`--out ... --approve`).
+4. **Launch (isolated if needed)** — for parallel work or a dirty main checkout, use `anth spawn --branch feature/<name> --run --approve`; otherwise `anth run --approve`. Traces save automatically on failure (or always with `--trace`).
+5. **Long-session safety** — after `/compact` or auto-compaction, the global `/anth` rule (or optional `PreInvocation` hook) re-grounds the agent with `AGENTS.md`, `HANDOFF.md`, `.anth-project.json`, and `anth status --format json`.
+6. **Review and accept** — Anth stops at `needs_review` with test proof, `anth report` trace metadata, and a read-only `docsHint` if source changed without doc updates. Review the diff and run `anth accept --approve`.
 
-Tiny one-line edits skip the controller and stay in normal chat.
+Tiny one-line edits skip the controller and stay in normal chat. You don't have to memorize the flags — approve the gates in plain English and the agent runs them for you.
 
 ## Why Anth
 
