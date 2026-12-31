@@ -114,7 +114,7 @@ anth accept --project "../my-project" --approve
 | [anth.mjs](anth.mjs) | CLI entry point and safe owned-file installer |
 | [lib/](lib/) | Controller loop, verifier, Git fingerprinting, AGY adapter, process/lock safety, policy, events, reports |
 | [shared/](shared/) | Portable preferences and `/anth` startup skill |
-| [templates/](templates/) | Optional project instruction, README, and session-start hook templates |
+| [templates/](templates/) | Optional project instruction, README, session-start, and post-compaction hook templates |
 | [tests/](tests/) | Native Bun fixture and regression suites |
 | [evaluation/](evaluation/) | Model-free fixture runner, sanitized historical evidence, and generated charts/reports ([index](evaluation/README.md)) |
 | [docs/](docs/) | Architecture, workflow, execution, skills, and development docs ([index](docs/README.md)) |

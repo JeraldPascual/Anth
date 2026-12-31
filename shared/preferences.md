@@ -22,6 +22,8 @@ Keep architecture, build commands, and task state in the project. Treat these pe
 
 Protect credentials and private source material. Summarize sensitive findings without copying secrets or raw conversations into documentation.
 
+After context compaction (`/compact` or automatic compaction), re-ground before editing: re-read project `AGENTS.md`, `docs/HANDOFF.md` if present, `.anth-project.json`, and read-only `anth status --format json` when initialized. Preserve active branch discipline, signing policy, and permission boundaries; compaction does not authorize commits, pushes, or new managed runs.
+
 ## Preferred skills
 
 Use these when relevant and available in the current agent:
