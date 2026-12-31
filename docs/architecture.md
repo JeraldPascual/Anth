@@ -163,6 +163,7 @@ erDiagram
 | Verifier ownership | Same directory, `verification-process.json` | Process recovery receipt, including standalone checks; not task-completion authority |
 | Previous and archived runs | Same private worktree directory | Recovery/evidence; never silently relabel failures |
 | Event journal | Same directory, `events/<run-id>.jsonl` | Append-only observations; partial/lost events do not authorize completion |
+| Trace logs | Same directory, `traces/<run-id>/` | Redacted, deduplicated tool-call traces (`<= 256 KiB`) written on failure by default or with `--trace`; `report` exposes counts/metadata only |
 | Markdown/CSV/JSON report | stdout or explicit caller redirect | Derived; review before sharing |
 
 No `.harness/` is created. These are the target contract's existing equivalents, with one canonical run state. Git metadata is per worktree and is absent from a normal clone. This is execution recovery on this checkout, not cross-device state synchronization.
@@ -197,7 +198,7 @@ flowchart LR
     Anth[Anth serial controller] --> Own[Own one writer and verification]
 ```
 
-Native read delegation has scoped experimental evidence. Anth does not schedule parallel implementation writers, provide a custom swarm, infer compatibility from a skill name, or measure parallel speedup. Parallel implementation remains unavailable until independently validated isolation and coordination exist.
+Native read delegation has scoped experimental evidence. Anth remains serial per worktree; to run independent queues concurrently without colliding on files, branches, or `run.lock`, use `anth spawn` to create isolated linked Git worktrees (each with its own `<worktree-git-dir>/anth/` state). Anth does not auto-merge branches or run detached background daemons.
 
 ## Trust boundary
 

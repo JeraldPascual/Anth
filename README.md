@@ -77,8 +77,17 @@ anth verify --project "../my-project"
 Run an approved task queue (see [docs/execution.md](docs/execution.md) for the queue schema and budgets):
 
 ```bash
-anth run --project "../my-project" --tasks "../my-project/tasks.json" --branch fix/example --approve
-anth status --project "../my-project"
+# Optional: compile local Markdown tickets into a validated tasks.json
+anth plan --project "../my-project" --tickets "../my-project/.scratch/feature/issues" --dry-run
+anth plan --project "../my-project" --tickets "../my-project/.scratch/feature/issues" --out "../my-project/tasks.json" --approve
+
+# Optional: isolate a parallel queue onto a new linked Git worktree
+anth spawn --project "../my-project" --branch feature/example --dry-run
+anth spawn --project "../my-project" --branch feature/example --tasks "../my-project/tasks.json" --run --approve
+
+# Run in the current checkout (traces save automatically on failure; pass --trace for always)
+anth run --project "../my-project" --tasks "../my-project/tasks.json" --branch fix/example --approve --trace
+anth status --project "../my-project" --format json
 anth report --project "../my-project" --format markdown
 anth accept --project "../my-project" --approve
 ```
@@ -94,19 +103,19 @@ anth accept --project "../my-project" --approve
 | `plan` | Compiles local Markdown tickets into a validated v1 `tasks.json` draft (preview by default; `--out` requires `--approve`) |
 | `spawn` | Creates an isolated linked Git worktree for a parallel branch/queue (`--run` launches `run` inside it) |
 | `verify` | Runs required project checks deterministically without invoking a model |
-| `run` / `resume` | Executes or resumes an approved task queue within saved limits |
-| `status` / `report` | Reads canonical run state or exports derived JSON/Markdown/CSV reports |
+| `run` / `resume` | Executes or resumes an approved task queue within saved limits (supports `--trace [off\|on-failure\|always]`, default `on-failure`) |
+| `status` / `report` | Reads canonical run state (`status --format json`) or exports derived JSON/Markdown/CSV reports with trace metadata |
 | `accept` | Records separate human acceptance after checks pass |
 
 ## Current status and honest limits
 
-- **Validated locally on Windows:** 81 native Bun tests (565 assertions) covering installer safety, Git HEAD/index drift detection, persisted proof validation, verifier process recovery, bounded correction loops, and metadata-only reporting. See [evaluation/README.md](evaluation/README.md) and [evaluation/summary.md](evaluation/summary.md).
+- **Validated on Windows CI:** 106 native Bun tests across 9 files covering installer safety, Git HEAD/index drift detection, persisted proof validation, verifier process recovery, bounded correction loops, redacted trace auditing, post-compaction recovery, deterministic ticket compilation, isolated worktree spawning, and metadata-only reporting. See [evaluation/README.md](evaluation/README.md) and [evaluation/summary.md](evaluation/summary.md).
 - **No free lunch on tiny tasks:** In three paired comparisons on small tasks, both direct AGY and Anth-managed AGY passed on the first attempt, and direct AGY was faster in all three. Use the controller for scope guardrails, verification proof, and recovery — not trivial one-line edits.
 - **Scope boundaries:**
   - Serial execution per worktree (use `anth spawn` to isolate parallel queues onto separate linked Git worktrees and branches).
   - No OS-level terminal sandbox on the tested Windows build; elevated unsandboxed execution requires an explicit local opt-in (`anth policy --allow-elevated --execution unsandboxed`) and defaults to blocked/supervised for new installations.
   - Deterministic ticket-to-queue compilation (`anth plan --tickets <path>`) requires explicit path boundaries in tickets (or `--paths`) and does not infer wildcards from prose.
-  - Headless AGY calls intentionally discard streamed text and tool traces, so passing verification does not prove which skill files the headless agent read.
+  - Headless AGY calls do not archive raw transcripts by default; redacted, deduplicated tool-call traces (`<= 256 KiB`) are saved under `<git-dir>/anth/traces/` on failure (default) or when `--trace` is passed.
   - Tested on Windows only; Linux/macOS and second-device restoration are not yet verified.
 
 ## Repository layout
@@ -114,7 +123,7 @@ anth accept --project "../my-project" --approve
 | Path | Owns |
 | --- | --- |
 | [anth.mjs](anth.mjs) | CLI entry point and safe owned-file installer |
-| [lib/](lib/) | Controller loop, verifier, Git fingerprinting, AGY adapter, process/lock safety, policy, events, reports |
+| [lib/](lib/) | Controller loop, verifier, Git fingerprinting, AGY adapter, traces, plan compiler, worktree spawner, process/lock safety, policy, events, reports |
 | [shared/](shared/) | Portable preferences and `/anth` startup skill |
 | [templates/](templates/) | Optional project instruction, README, session-start, and post-compaction hook templates |
 | [tests/](tests/) | Native Bun fixture and regression suites |
