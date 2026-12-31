@@ -386,7 +386,7 @@ function main() {
     console.log('Projects:  bun anth.mjs <init|verify|run|resume|status|report|accept> [--project <directory>]');
     console.log('Report: --format json|markdown|csv (metadata events and metrics; default report preserves the status JSON)');
     console.log('Version: bun anth.mjs --version');
-    console.log('Run: --tasks <queue.json> --approve [--branch fix/name] [--execution supervised|unsandboxed] [--model <id>]');
+    console.log('Run: --tasks <queue.json> --approve [--branch fix/name] [--execution supervised|unsandboxed] [--model <id>] [--trace [off|on-failure|always]]');
     console.log('Policy: bun anth.mjs policy [--allow-elevated|--disallow-elevated] [--execution supervised|unsandboxed] [--dry-run] [--destination <directory>]');
     return;
   }
