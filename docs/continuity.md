@@ -42,3 +42,10 @@ Prefer the product's supported resume UI. Across products, start with the curren
 If important context exists only in the active conversation, request a short summary when needed. There is no dedicated Anth handoff skill or template. Review the summary for privacy and tell the receiving agent to verify it against the current repository. A summary cannot recreate the full conversation or transfer product memory.
 
 Keep private summaries project-local and explicitly excluded, or deliberately commit a sanitized version in that project. Anth never changes project ignore rules, monitors conversations, or stores project histories in this public repository.
+
+## Post-compaction recovery within a long session
+
+When `/compact` or automatic context compaction summarizes a long AGY session, workflow rules and active run status can drift from memory. Anth handles this in two layers:
+
+- **Prompt-level fallback (always active when installed):** [preferences.md](../shared/preferences.md) and [SKILL.md](../shared/skills/anth/SKILL.md) instruct the agent to re-read project `AGENTS.md`, `docs/HANDOFF.md` (if present), `.anth-project.json`, and read-only `anth status --format json` after compaction before making edits.
+- **Optional `PreInvocation` hook:** Because AGY CLI 1.6.4 `hooks.json` has no dedicated `PostCompact` event, [agy-post-compact-hook.example.json](../templates/agy-post-compact-hook.example.json) watches `PreInvocation` (`invocationNum === 0`) for trajectory step drops or a preceding `/compact` command and injects a bounded (`<= 12 KiB`), read-only recovery context bundle. See [execution hooks](execution.md#optional-native-readiness-and-post-compaction-hooks).
