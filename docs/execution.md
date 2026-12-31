@@ -143,7 +143,16 @@ State saves flush a pending file and rename, retaining `run.previous.json`. Inva
 
 State changed during execution is preserved alongside a controller memory snapshot (`run.recovery.json`) and `state-alert.json`; both resume and new runs are refused while the alert exists. With no active writer or possibly live child, preserve the evidence outside the active state filenames, reconcile the actual files and contract, and deliberately retire the reviewed alert before approving a new run. New runs also refuse a possibly live prior child. Resumed checks that modify source block before another agent attempt. Same-account processes can access these files: this detects accidental drift, not malicious activity behind a security boundary.
 
-State is in the actual worktree Git directory, giving linked worktrees separate locks/records. A normal clone carries none of it. Moving a whole repository can require reviewed path reconciliation. There is no cross-device exporter or automatic retention cleanup; delete old private records deliberately only after confirming no active run and deciding whether evidence is still needed.
+State is in the actual worktree Git directory, giving linked worktrees separate locks/records. To run an independent branch queue without colliding with the main checkout, use `anth spawn`:
+
+```bash
+bun anth.mjs spawn --project "../my project" --branch feature/other --dry-run
+bun anth.mjs spawn --project "../my project" --branch feature/other --tasks "../my project/tasks.json" --run --approve
+# After reviewing and merging the branch:
+git -C "../my project" worktree remove "../my project-feature-other"
+```
+
+`spawn` refuses existing branches, existing target paths, paths inside the main checkout, and missing `--approve`. It never auto-merges, spawns detached daemons, or deletes worktrees. A normal clone carries none of the private Anth state. Moving a whole repository can require reviewed path reconciliation. There is no cross-device exporter or automatic retention cleanup; delete old private records deliberately only after confirming no active run and deciding whether evidence is still needed.
 
 Windows drive-letter and directory-case aliases are resolved through native filesystem canonicalization before project identity comparisons, including saved roots from older runs. A casing difference alone requires no state or configuration rewrite. Different actual project locations remain refused. In a linked worktree, verification files under the original repository's `.git/worktrees/` directory are expected; that path alone is not evidence that a project moved.
 

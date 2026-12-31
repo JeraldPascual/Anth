@@ -14,6 +14,7 @@ Use `bun anth.mjs` from the checkout, or the quoted absolute entry-point path fr
 | `repair` | Same preview/destination options plus `--clear-stale-lock`; installer rollback only |
 | `policy` | Read existing local policy; changes use `--allow-elevated` or `--disallow-elevated`, `--execution supervised\|unsandboxed`, `--dry-run`, `--destination DIR` |
 | `init` | `--project DIR`, `--dry-run`, `--approve-checks`; resolves enclosing Git root, preserves configuration/instructions |
+| `spawn` | `--project DIR --branch fix\|feature/name`; optional `--worktree DIR`, `--base REF`, `--tasks FILE`, `--run`, `--dry-run`, `--approve`; creates an isolated linked Git worktree outside the main checkout |
 | `run` | `--project DIR --tasks FILE --approve`; optional `--branch fix/name`, `--allow-dirty`, `--execution`, `--model`, budgets below |
 | `resume` | `--project DIR`, optionally `--clear-stale-lock`; saved approval/model/mode/budgets constrain continuation |
 | `verify` | `--project DIR`, optionally `--clear-stale-lock` after reviewed cleanup; diagnostic required checks, no task acceptance |
@@ -85,7 +86,7 @@ Classification refers to the stated scope; a current on-device observation is no
 | Replaceable skill packs and missing-skill fallback | Implemented and validated at instruction/core level | [preferences](../shared/preferences.md), [workflow](workflow.md), callback tests require no external pack; arbitrary packs not fully validated |
 | Complete implementation-skill propagation | Partially implemented | Prompt asks relevant skills; per-attempt exact body/companion binding is not implemented or demonstrated |
 | Native AGY swarm | Partially validated external capability | Read-only smoke reported; no Anth swarm scheduler or safe parallel-write claim |
-| Parallel implementation | Unsupported | Serial writer ownership only; native read delegation does not establish write isolation/integration |
+| Parallel implementation | Optional isolated worktree wrapper (`anth spawn`) | Each linked worktree gets its own files, branch, index, and `<worktree-git-dir>/anth/` lock/state; serial per worktree, no auto-merge or detached daemon |
 | Hooks | Implemented/observed in disposable probes; not globally installed | Optional [hook template](../templates/agy-hooks.example.json), [readiness adapter](../lib/agy-hook.mjs); managed checks remain controller-owned |
 | Copilot/Codex/Antigravity editor configuration | Implemented; activation scope varies | [compatibility](compatibility.md): identities, supported discovery, scoped startup/continuity evidence; no alternate managed adapters |
 | Observability/report/metrics | Implemented and validated with callbacks/recorded data | [evaluation](evaluation.md), [evaluation tests](../tests/evaluation.test.mjs); journals non-authoritative, unknown values null |
