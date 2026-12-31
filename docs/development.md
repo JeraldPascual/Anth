@@ -15,10 +15,10 @@ Use `bun anth.mjs` from the checkout, or the quoted absolute entry-point path fr
 | `policy` | Read existing local policy; changes use `--allow-elevated` or `--disallow-elevated`, `--execution supervised\|unsandboxed`, `--dry-run`, `--destination DIR` |
 | `init` | `--project DIR`, `--dry-run`, `--approve-checks`; resolves enclosing Git root, preserves configuration/instructions |
 | `plan` | `--project DIR --tickets FILE_OR_DIR`; optional `--paths`, `--checks`, `--dry-run`, `--out FILE --approve [--overwrite]`; deterministically compiles Markdown tickets into a schema-valid v1 `tasks.json` |
-| `run` | `--project DIR --tasks FILE --approve`; optional `--branch fix/name`, `--allow-dirty`, `--execution`, `--model`, budgets below |
+| `run` | `--project DIR --tasks FILE --approve`; optional `--branch fix/name`, `--allow-dirty`, `--execution`, `--model`, `--trace [off\|on-failure\|always]` (default `on-failure`; bare `--trace` = `always`), budgets below |
 | `resume` | `--project DIR`, optionally `--clear-stale-lock`; saved approval/model/mode/budgets constrain continuation |
 | `verify` | `--project DIR`, optionally `--clear-stale-lock` after reviewed cleanup; diagnostic required checks, no task acceptance |
-| `status`, `report` | `--project DIR`; read-only status; `report --format json\|markdown\|csv` gives projected events/metrics; default report retains status JSON |
+| `status`, `report` | `--project DIR`; read-only status (optional `--format json` on `status`); `report --format json\|markdown\|csv` gives projected events/metrics; default report retains status JSON |
 | `accept` | `--project DIR --approve`; explicit owner acceptance only after current verified proof |
 
 Budgets: `--max-tasks` (3), `--max-attempts` (3 including first attempt), `--max-invocations` (9), `--attempt-timeout-ms` (300000), `--total-timeout-ms` (1800000 including downtime). Optional `--max-observed-tokens N` gates another invocation from returned valid totals; it is not a billing cap and an active call may overshoot. No run dry-run, interactive task wizard, automatic skill installer or cancel command is implemented. Use Ctrl+C for current owned work. Project commands other than init expect the actual root when invoked from elsewhere.
@@ -87,7 +87,7 @@ Classification refers to the stated scope; a current on-device observation is no
 | Complete implementation-skill propagation | Partially implemented | Prompt asks relevant skills; per-attempt exact body/companion binding is not implemented or demonstrated |
 | Native AGY swarm | Partially validated external capability | Read-only smoke reported; no Anth swarm scheduler or safe parallel-write claim |
 | Parallel implementation | Unsupported | Serial writer ownership only; native read delegation does not establish write isolation/integration |
-| Hooks | Implemented/observed in disposable probes; not globally installed | Optional [hook template](../templates/agy-hooks.example.json), [readiness adapter](../lib/agy-hook.mjs); managed checks remain controller-owned |
+| Hooks | Implemented/observed in disposable probes; not globally installed | Optional [session-start hook](../templates/agy-hooks.example.json) and [post-compaction `PreInvocation` hook](../templates/agy-post-compact-hook.example.json) calling [agy-hook.mjs](../lib/agy-hook.mjs), plus prompt-level fallback in `shared/`; managed checks remain controller-owned |
 | Copilot/Codex/Antigravity editor configuration | Implemented; activation scope varies | [compatibility](compatibility.md): identities, supported discovery, scoped startup/continuity evidence; no alternate managed adapters |
 | Observability/report/metrics | Implemented and validated with callbacks/recorded data | [evaluation](evaluation.md), [evaluation tests](../tests/evaluation.test.mjs); journals non-authoritative, unknown values null |
 | Reproducible evaluation | Implemented and validated for model-free scenarios | 40 repeated outcomes; historical six live rows; optional live evaluator not newly run |
