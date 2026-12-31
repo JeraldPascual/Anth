@@ -45,7 +45,16 @@ Git-tracked files named exactly `.env.example` may be fingerprinted without prin
 
 ## Approve a queue
 
-Use existing approved tickets/specs, translated into a small execution snapshot when needed. Keep private task details local. Tracking the input file is project policy; Anth never changes ignore rules.
+Use existing approved tickets/specs, translated into a small execution snapshot when needed. You can compile local Markdown tickets deterministically with `anth plan`:
+
+```bash
+bun anth.mjs plan --project "../my project" --tickets "../my project/.scratch/feature/issues" --dry-run
+bun anth.mjs plan --project "../my project" --tickets "../my project/.scratch/feature/issues" --out "../my project/tasks.json" --approve
+```
+
+`plan` reads a directory of `*.md` tickets (or a single Markdown file) and parses headings, acceptance checklists (`- [ ] ...` or `## Acceptance criteria`), `**Paths:**` / `## Paths`, optional `**Checks:**` (defaults to all required checks in `.anth-project.json`), and `**Blocked by:**` references. It validates every path with `safeRelative()`, rejects overlaps with `.anth-project.json`, `protectedPaths`, or existing test/canary files, resolves dependency order with the same `validateTasks()` contract as `run`, prints the preview to stdout by default, and requires `--approve` (plus `--overwrite` to replace an existing file) before writing `--out`.
+
+Keep private task details local. Tracking the input file is project policy; Anth never changes ignore rules.
 
 ```json
 {
