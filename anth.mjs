@@ -383,7 +383,7 @@ function main() {
   if (command === 'version') { console.log('Anth 0.1.0-local'); return; }
   if (command === 'help') {
     console.log('Installer: bun anth.mjs <doctor|install|update|uninstall|repair> [--dry-run] [--destination <directory>]');
-    console.log('Projects:  bun anth.mjs <init|verify|run|resume|status|report|accept> [--project <directory>]');
+    console.log('Projects:  bun anth.mjs <init|plan|verify|run|resume|status|report|accept> [--project <directory>]');
     console.log('Report: --format json|markdown|csv (metadata events and metrics; default report preserves the status JSON)');
     console.log('Version: bun anth.mjs --version');
     console.log('Run: --tasks <queue.json> --approve [--branch fix/name] [--execution supervised|unsandboxed] [--model <id>] [--trace [off|on-failure|always]]');
@@ -427,7 +427,7 @@ function main() {
 try {
   if (process.argv[2] === 'policy') {
     (await import('./lib/policy.mjs')).policyCommand(process.argv.slice(3));
-  } else if (['init', 'verify', 'run', 'resume', 'status', 'report', 'accept'].includes(process.argv[2])) {
+  } else if (['init', 'plan', 'verify', 'run', 'resume', 'status', 'report', 'accept'].includes(process.argv[2])) {
     await (await import('./lib/commands.mjs')).projectCommand(process.argv.slice(2));
   } else main();
 } catch (error) {

@@ -91,6 +91,7 @@ anth accept --project "../my-project" --approve
 | `install` / `update` / `uninstall` / `repair` | Manages the seven owned files with dry-run, hash checks, backups, and rollback |
 | `policy` | Views or updates the private local execution policy (`~/.anth/execution.json`) |
 | `init` | Creates or approves `.anth-project.json` at the enclosing Git worktree root |
+| `plan` | Compiles local Markdown tickets into a validated v1 `tasks.json` draft (preview by default; `--out` requires `--approve`) |
 | `verify` | Runs required project checks deterministically without invoking a model |
 | `run` / `resume` | Executes or resumes an approved task queue within saved limits |
 | `status` / `report` | Reads canonical run state or exports derived JSON/Markdown/CSV reports |
@@ -103,7 +104,7 @@ anth accept --project "../my-project" --approve
 - **Scope boundaries:**
   - Serial execution only (no parallel writers).
   - No OS-level terminal sandbox on the tested Windows build; elevated unsandboxed execution requires an explicit local opt-in (`anth policy --allow-elevated --execution unsandboxed`) and defaults to blocked/supervised for new installations.
-  - No automatic natural-language-to-queue compiler; tickets are translated into JSON and explicitly approved.
+  - Deterministic ticket-to-queue compilation (`anth plan --tickets <path>`) requires explicit path boundaries in tickets (or `--paths`) and does not infer wildcards from prose.
   - Headless AGY calls intentionally discard streamed text and tool traces, so passing verification does not prove which skill files the headless agent read.
   - Tested on Windows only; Linux/macOS and second-device restoration are not yet verified.
 
