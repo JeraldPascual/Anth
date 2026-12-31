@@ -153,10 +153,17 @@ Runner-owned triggers verify managed attempts and completion. Native hooks were 
 
 Windows fixtures prove controller/file/process behavior. Separate live synthetic projects verified elevated unsandboxed execution, a three-task batch, actual cancellation/fresh-process resume and controlled failed-check feedback. They do not prove native Anth skill loading, representative application quality, future quota, material review quality, or cost benefits. See the [release evidence](progress.md).
 
-## Optional native readiness hook
+## Optional native readiness and post-compaction hooks
 
-[The project hook example](../templates/agy-hooks.example.json) calls [the read-only adapter](../lib/agy-hook.mjs) on AGY CLI SessionStart. Replace its two absolute-path placeholders, then merge that named block into a reviewed project `.agents/hooks.json`; do not overwrite existing hooks. No installer performs this merge. Update the reference deliberately if Anth moves.
+[The session-start hook example](../templates/agy-hooks.example.json) calls [the read-only adapter](../lib/agy-hook.mjs) on AGY CLI `SessionStart`. Replace its two absolute-path placeholders, then merge that named block into a reviewed project `.agents/hooks.json`; do not overwrite existing hooks. No installer performs this merge. Update the reference deliberately if Anth moves.
 
-The adapter reports saved status, acceptance, stale evidence and check outcomes for up to ten tasks. It does nothing without project configuration. Errors become an explicit unavailable-status message. It ignores stdin payloads and never reads history, writes state, starts work or runs verification. Session-start readiness was live-validated with unchanged source/state; other hook hosts require their own checks.
+The `SessionStart` adapter reports saved status, acceptance, stale evidence and check outcomes for up to ten tasks. It does nothing without project configuration. Errors become an explicit unavailable-status message. It ignores stdin payloads and never reads history, writes state, starts work or runs verification. Session-start readiness was live-validated with unchanged source/state; other hook hosts require their own checks.
+
+AGY CLI 1.6.4 `hooks.json` does not currently provide a dedicated `PostCompact` event (`SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, and `Stop` are the supported events). To prevent workflow drift after `/compact` or automatic compaction, merge [the post-compaction hook example](../templates/agy-post-compact-hook.example.json) alongside `anth-readiness` in `.agents/hooks.json`. It wires `lib/agy-hook.mjs --mode post-compact` onto `PreInvocation`:
+
+- Gates on `invocationNum === 0` (no mid-turn overhead between tool calls) and stores a small debounce file at `<artifactDirectoryPath>/scratch/anth-compaction-state.json` keyed by `conversationId`.
+- Triggers only when `initialNumSteps` drops (trajectory compacted) or on the turn immediately following a `/compact` command (or when invoked manually with `--force`).
+- Re-injects a bounded (`<= 12 KiB`), secret-redacted, read-only `systemMessage` containing Anth's core preferences/startup rules, `.anth-project.json` summary + live `anth status --format json` when initialized, project `AGENTS.md`, and `docs/HANDOFF.md` if present.
+- Works identically under Windows `cmd /c` / PowerShell and Git Bash / `sh -c`. Projects without `.agents/hooks.json` still get the prompt-level post-compaction checklist bundled in `shared/preferences.md` and `shared/skills/anth/SKILL.md`.
 
 Managed verification stays controller-owned. Do not call the lock-taking `anth verify` from an agent hook while the outer controller holds that run lock. User/workspace hook failures can fail open; native hook execution alone is not authoritative completion or containment. See [Google's hook contract](https://antigravity.google/docs/hooks/).

@@ -1,0 +1,11 @@
+{
+  "anth-post-compact": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "bun \"<absolute Anth checkout>/lib/agy-hook.mjs\" --mode post-compact \"<absolute project directory>\"",
+        "timeout": 15
+      }
+    ]
+  }
+}
