@@ -92,6 +92,7 @@ anth accept --project "../my-project" --approve
 | `policy` | Views or updates the private local execution policy (`~/.anth/execution.json`) |
 | `init` | Creates or approves `.anth-project.json` at the enclosing Git worktree root |
 | `plan` | Compiles local Markdown tickets into a validated v1 `tasks.json` draft (preview by default; `--out` requires `--approve`) |
+| `spawn` | Creates an isolated linked Git worktree for a parallel branch/queue (`--run` launches `run` inside it) |
 | `verify` | Runs required project checks deterministically without invoking a model |
 | `run` / `resume` | Executes or resumes an approved task queue within saved limits |
 | `status` / `report` | Reads canonical run state or exports derived JSON/Markdown/CSV reports |
@@ -102,7 +103,7 @@ anth accept --project "../my-project" --approve
 - **Validated locally on Windows:** 81 native Bun tests (565 assertions) covering installer safety, Git HEAD/index drift detection, persisted proof validation, verifier process recovery, bounded correction loops, and metadata-only reporting. See [evaluation/README.md](evaluation/README.md) and [evaluation/summary.md](evaluation/summary.md).
 - **No free lunch on tiny tasks:** In three paired comparisons on small tasks, both direct AGY and Anth-managed AGY passed on the first attempt, and direct AGY was faster in all three. Use the controller for scope guardrails, verification proof, and recovery — not trivial one-line edits.
 - **Scope boundaries:**
-  - Serial execution only (no parallel writers).
+  - Serial execution per worktree (use `anth spawn` to isolate parallel queues onto separate linked Git worktrees and branches).
   - No OS-level terminal sandbox on the tested Windows build; elevated unsandboxed execution requires an explicit local opt-in (`anth policy --allow-elevated --execution unsandboxed`) and defaults to blocked/supervised for new installations.
   - Deterministic ticket-to-queue compilation (`anth plan --tickets <path>`) requires explicit path boundaries in tickets (or `--paths`) and does not infer wildcards from prose.
   - Headless AGY calls intentionally discard streamed text and tool traces, so passing verification does not prove which skill files the headless agent read.
