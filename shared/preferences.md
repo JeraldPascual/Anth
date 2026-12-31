@@ -24,6 +24,8 @@ Protect credentials and private source material. Summarize sensitive findings wi
 
 After context compaction (`/compact` or automatic compaction), re-ground before editing: re-read project `AGENTS.md`, `docs/HANDOFF.md` if present, `.anth-project.json`, and read-only `anth status --format json` when initialized. Preserve active branch discipline, signing policy, and permission boundaries; compaction does not authorize commits, pushes, or new managed runs.
 
+After completing a feature, ticket batch, or PR, check whether `README.md`, `AGENTS.md`, `docs/architecture.md`, or `docs/HANDOFF.md` may now be out of date. Briefly suggest which docs to sync without editing them unless asked or included in the approved task.
+
 ## Preferred skills
 
 Use these when relevant and available in the current agent:
