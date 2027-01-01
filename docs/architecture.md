@@ -198,7 +198,7 @@ flowchart LR
     Anth[Anth serial controller] --> Own[Own one writer and verification]
 ```
 
-Native read delegation has scoped experimental evidence. Anth remains serial per worktree; to run independent queues concurrently without colliding on files, branches, or `run.lock`, use `anth spawn` to create isolated linked Git worktrees (each with its own `<worktree-git-dir>/anth/` state). Anth does not auto-merge branches or run detached background daemons.
+Native read delegation has scoped experimental evidence. Anth remains serial per worktree; to run independent queues concurrently without colliding on files, branches, or `run.lock`, use `anth spawn` to create isolated linked Git worktrees (each with its own `<worktree-git-dir>/anth/` state), `anth worktrees` to inspect them read-only, and `anth clean --approve` to remove finished worktrees without deleting Git branches. Anth does not auto-merge branches or run detached background daemons.
 
 ## Trust boundary
 
