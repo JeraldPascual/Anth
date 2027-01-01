@@ -24,7 +24,7 @@ async function main(args) {
     for (const [name, content] of Object.entries(artifacts(data.trials))) {
       const path = join(directory, name);
       if (args.includes('--check')) {
-        if (!existsSync(path) || readFileSync(path, 'utf8') !== content) throw new Error(`Generated artifact differs: ${name}`);
+        if (!existsSync(path) || readFileSync(path, 'utf8').replaceAll('\r\n', '\n') !== content) throw new Error(`Generated artifact differs: ${name}`);
       } else writeFileSync(path, content);
     }
     console.log(args.includes('--check') ? 'Observed artifacts match their source data.' : 'Observed artifacts regenerated.');
