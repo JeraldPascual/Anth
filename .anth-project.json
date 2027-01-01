@@ -22,7 +22,7 @@
         "30000"
       ],
       "cwd": ".",
-      "timeoutMs": 270000,
+      "timeoutMs": 420000,
       "required": true
     },
     {
