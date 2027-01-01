@@ -139,14 +139,35 @@ describe('anth spawn worktree wrapper', () => {
     expect(() => planSpawn({ projectDir: root, branch: 'feature/other', worktreePath: created.worktree })).toThrow(/already exists/i);
   });
 
-  test('requires --tasks with --run and exposes spawn --help', () => {
+  test('requires --tasks with --run, supports --trace with --run, and exposes spawn --help', () => {
     const { root } = createFixtureProject();
+    const queuePath = join(dirname(root), 'tasks.json');
+    writeFileSync(queuePath, JSON.stringify({
+      version: 1,
+      tasks: [{
+        id: 'update-app',
+        title: 'Update exported value to 2',
+        acceptance: ['value equals 2'],
+        paths: ['src/app.mjs'],
+        checks: ['test'],
+        dependsOn: [],
+      }],
+    }, null, 2));
     expect(() => planSpawn({ projectDir: root, branch: 'feature/norun', run: true })).toThrow(/--tasks/);
+
+    const withTrace = runCli('spawn', '--project', root, '--branch', 'feature/traced', '--tasks', queuePath, '--run', '--trace', 'always', '--dry-run');
+    expect(withTrace.status).toBe(0);
+    expect(JSON.parse(withTrace.stdout).runQueue).toBe(queuePath);
+
+    const traceWithoutRun = runCli('spawn', '--project', root, '--branch', 'feature/notrace', '--trace', '--dry-run');
+    expect(traceWithoutRun.status).toBe(1);
+    expect(traceWithoutRun.stderr).toContain('--trace is supported by run and spawn --run');
 
     const help = runCli('spawn', '--help');
     expect(help.status).toBe(0);
     expect(help.stdout).toContain('bun anth.mjs spawn');
     expect(help.stdout).toContain('--worktree');
+    expect(help.stdout).toContain('--trace');
     expect(help.stdout).toContain('--approve');
   });
 });

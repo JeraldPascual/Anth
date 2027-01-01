@@ -190,6 +190,21 @@ describe('anth plan compiler', () => {
 
     writeFileSync(join(dir, 'auto-test.md'), '# 01: Test file\n**Paths:** tests/\n- [ ] Criterion\n');
     expect(() => compilePlan({ projectDir: root, ticketsPath: join(dir, 'auto-test.md') })).toThrow(/protected test\/canary file/i);
+
+    const dirGuardedRoot = createFixtureProject({ protectedPaths: ['.anth-project.json', 'config'] });
+    const dirTicket = join(dirGuardedRoot, 'dir-guarded.md');
+    writeFileSync(dirTicket, '# 01: Nested inside protected dir\n**Paths:** config/app.json\n- [ ] Criterion\n');
+    expect(() => compilePlan({ projectDir: dirGuardedRoot, ticketsPath: dirTicket })).toThrow(/protected path/i);
+
+    if (process.platform === 'win32') {
+      const caseTicket = join(dirGuardedRoot, 'case-guarded.md');
+      writeFileSync(caseTicket, '# 01: Uppercase protected dir\n**Paths:** CONFIG/APP.JSON\n- [ ] Criterion\n');
+      expect(() => compilePlan({ projectDir: dirGuardedRoot, ticketsPath: caseTicket })).toThrow(/protected path/i);
+
+      const caseContract = join(dirGuardedRoot, 'case-contract.md');
+      writeFileSync(caseContract, '# 01: Uppercase contract\n**Paths:** .ANTH-PROJECT.JSON\n- [ ] Criterion\n');
+      expect(() => compilePlan({ projectDir: dirGuardedRoot, ticketsPath: caseContract })).toThrow(/verification contract/i);
+    }
   });
 
   test('CLI preview writes nothing, --out requires --approve, and --overwrite controls replacement', () => {
