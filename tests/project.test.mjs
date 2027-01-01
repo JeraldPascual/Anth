@@ -4,9 +4,9 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { acquireLock, atomicJson, processAlive, readJson } from '../lib/local.mjs';
-import { configName, git, initialize, loadProject, stateDirectory, verify, workingTree } from '../lib/project.mjs';
-import { acceptRun, projectStatus, runManaged } from '../lib/run.mjs';
+import { acquireLock, atomicJson, hash, hashFile, plainPath, processAlive, readJson } from '../lib/local.mjs';
+import { configName, git, initialize, isValidBranchName, loadProject, stateDirectory, verify, workingTree } from '../lib/project.mjs';
+import { acceptRun, formatFeedback, projectStatus, runManaged } from '../lib/run.mjs';
 import { decodeAgentResult, decodeAgentStream, filterAgentEvents } from '../lib/agy.mjs';
 import { runProcess } from '../lib/process.mjs';
 import { readinessHook } from '../lib/agy-hook.mjs';
@@ -603,4 +603,56 @@ test('protectedPaths directory entries block edits inside that directory and rej
     await expect(runManaged(options({ branch: 'fix/case-contract' }), async () => ({ status: 'responded' })))
       .rejects.toThrow('verification contract');
   }
+});
+
+test('hashFile streams large files identically to SHA-256 and workingTree caches verified directories', () => {
+  const nested = join(fixture.project, 'assets', 'nested');
+  mkdirSync(nested, { recursive: true });
+  const largeBuffer = Buffer.alloc(4 * 1024 * 1024 + 137, 0x61);
+  largeBuffer[0] = 0x7a;
+  largeBuffer[largeBuffer.length - 1] = 0x39;
+  const largePath = join(nested, 'large.bin');
+  writeFileSync(largePath, largeBuffer);
+
+  const expectedDigest = hash(largeBuffer);
+  expect(hashFile(largePath)).toBe(expectedDigest);
+
+  const tree = workingTree(fixture.project);
+  expect(tree.files['assets/nested/large.bin']).toBe(expectedDigest);
+
+  const verifiedDirs = new Set();
+  plainPath(largePath, verifiedDirs);
+  expect(verifiedDirs.has(nested)).toBe(true);
+});
+
+test('formatFeedback keeps small failures intact and caps large multi-check failures within budget', () => {
+  const small = [{ id: 'a', status: 'failed', exitCode: 1, output: 'expected 1' }];
+  expect(formatFeedback(small)).toBe(JSON.stringify(small));
+
+  const large = Array.from({ length: 6 }, (_, index) => ({
+    id: `check-${index}`,
+    required: true,
+    status: 'failed',
+    exitCode: 1,
+    output: `prefix-${index} ` + 'x'.repeat(3900) + ` tail-${index}`,
+  }));
+  const capped = formatFeedback(large);
+  expect(capped.length).toBeLessThanOrEqual(6000);
+  const parsed = JSON.parse(capped);
+  expect(parsed).toHaveLength(6);
+  expect(parsed[0].id).toBe('check-0');
+  expect(parsed[5].output).toContain('tail-5');
+  expect(parsed[5].output).toContain('...[truncated]');
+});
+
+test('branch validation rejects trailing slashes consistently in runManaged and isValidBranchName', async () => {
+  expect(isValidBranchName('fix/ok')).toBe(true);
+  expect(isValidBranchName('feature/nested/ok')).toBe(true);
+  expect(isValidBranchName('fix/bad/')).toBe(false);
+  expect(isValidBranchName('fix/../bad')).toBe(false);
+  expect(isValidBranchName('main')).toBe(false);
+
+  atomicJson(fixture.queue, { version: 1, tasks: [fixture.tasks[0]] });
+  await expect(runManaged(options({ branch: 'fix/bad/' }), async () => ({ status: 'responded' })))
+    .rejects.toThrow('Invalid feature/fix branch name');
 });

@@ -112,7 +112,7 @@ anth accept --project "../my-project" --approve
 
 ## Current status and honest limits
 
-- **Validated on Windows CI:** 106 native Bun tests across 9 files covering installer safety, Git HEAD/index drift detection, persisted proof validation, verifier process recovery, bounded correction loops, redacted trace auditing, post-compaction recovery, deterministic ticket compilation, isolated worktree spawning, and metadata-only reporting. See [evaluation/README.md](evaluation/README.md) and [evaluation/summary.md](evaluation/summary.md).
+- **Validated on Windows CI:** 113 native Bun tests across 10 files covering installer safety, Git HEAD/index drift detection, persisted proof validation, verifier process recovery, bounded correction loops, redacted trace auditing, post-compaction recovery, deterministic ticket compilation, isolated worktree spawning, doc-drift hints, and metadata-only reporting. See [evaluation/README.md](evaluation/README.md) and [evaluation/summary.md](evaluation/summary.md).
 - **No free lunch on tiny tasks:** In three paired comparisons on small tasks, both direct AGY and Anth-managed AGY passed on the first attempt, and direct AGY was faster in all three. Use the controller for scope guardrails, verification proof, and recovery — not trivial one-line edits.
 - **Scope boundaries:**
   - Serial execution per worktree (use `anth spawn` to isolate parallel queues onto separate linked Git worktrees and branches).
