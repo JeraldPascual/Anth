@@ -163,7 +163,7 @@ erDiagram
 | Verifier ownership | Same directory, `verification-process.json` | Process recovery receipt, including standalone checks; not task-completion authority |
 | Previous and archived runs | Same private worktree directory | Recovery/evidence; never silently relabel failures |
 | Event journal | Same directory, `events/<run-id>.jsonl` | Append-only observations; partial/lost events do not authorize completion |
-| Trace logs | Same directory, `traces/<run-id>/` | Redacted, deduplicated tool-call traces (`<= 256 KiB`) written on failure by default or with `--trace`; `report` exposes counts/metadata only |
+| Trace logs | Same directory, `traces/<run-id>/` | Redacted, deduplicated tool-call traces (`<= 256 KiB`) written on failure by default or with `--trace`; `report` exposes counts/metadata only and `anth trace` provides a read-only local viewer |
 | Markdown/CSV/JSON report | stdout or explicit caller redirect | Derived; review before sharing |
 
 No `.harness/` is created. These are the target contract's existing equivalents, with one canonical run state. Git metadata is per worktree and is absent from a normal clone. This is execution recovery on this checkout, not cross-device state synchronization.

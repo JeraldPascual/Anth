@@ -94,6 +94,7 @@ anth clean --project "../my-project" --branch feature/example --dry-run
 anth run --project "../my-project" --tasks "../my-project/tasks.json" --branch fix/example --approve --trace
 anth status --project "../my-project" --format json
 anth report --project "../my-project" --format markdown
+anth trace --project "../my-project" --last
 anth accept --project "../my-project" --approve
 ```
 
@@ -110,19 +111,19 @@ anth accept --project "../my-project" --approve
 | `worktrees` / `clean` | Lists all Git worktrees with read-only Anth status (`worktrees`), or safely removes a linked worktree while preserving its Git branch (`clean --approve`) |
 | `verify` | Runs required project checks deterministically without invoking a model |
 | `run` / `resume` | Executes or resumes an approved task queue within saved limits (supports `--trace [off\|on-failure\|always]`, default `on-failure`) |
-| `status` / `report` | Reads canonical run state (`status --format json`) or exports derived JSON/Markdown/CSV reports with trace metadata |
+| `status` / `report` / `trace` | Reads canonical run state (`status --format json`), exports derived JSON/Markdown/CSV reports (`report`), or displays a readable local trace (`trace [--last]`) |
 | `accept` | Records separate human acceptance after checks pass |
 
 ## Current status and honest limits
 
-- **Validated on Windows CI:** 116 native Bun tests across 11 files covering installer safety, Git HEAD/index drift detection, persisted proof validation, verifier process recovery, bounded correction loops, redacted trace auditing, post-compaction recovery, deterministic ticket compilation, isolated worktree spawning/lifecycle cleanup, doc-drift hints, and metadata-only reporting. See [evaluation/README.md](evaluation/README.md) and [evaluation/summary.md](evaluation/summary.md).
+- **Validated on Windows & Linux CI:** 119 native Bun tests across 12 files (plus observed-artifacts check) running on both `windows-latest` and `ubuntu-latest`, covering installer safety, Git HEAD/index drift detection, persisted proof validation, verifier process recovery, bounded correction loops, redacted trace auditing/viewing, post-compaction recovery, deterministic ticket compilation, isolated worktree spawning/lifecycle cleanup, doc-drift hints, and metadata-only reporting. See [evaluation/README.md](evaluation/README.md) and [evaluation/summary.md](evaluation/summary.md).
 - **No free lunch on tiny tasks:** In three paired comparisons on small tasks, both direct AGY and Anth-managed AGY passed on the first attempt, and direct AGY was faster in all three. Use the controller for scope guardrails, verification proof, and recovery — not trivial one-line edits.
 - **Scope boundaries:**
   - Serial execution per worktree (use `anth spawn` to isolate parallel queues onto separate linked Git worktrees and branches).
   - No OS-level terminal sandbox on the tested Windows build; elevated unsandboxed execution requires an explicit local opt-in (`anth policy --allow-elevated --execution unsandboxed`) and defaults to blocked/supervised for new installations.
   - Deterministic ticket-to-queue compilation (`anth plan --tickets <path>`) requires explicit path boundaries in tickets (or `--paths`) and does not infer wildcards from prose.
   - Headless AGY calls do not archive raw transcripts by default; redacted, deduplicated tool-call traces (`<= 256 KiB`) are saved under `<git-dir>/anth/traces/` on failure (default) or when `--trace` is passed.
-  - Tested on Windows only; Linux/macOS and second-device restoration are not yet verified.
+  - Tested on Windows (local + CI) and Linux (`ubuntu-latest` CI); macOS and second-device restoration are not yet verified.
 
 ## Repository layout
 

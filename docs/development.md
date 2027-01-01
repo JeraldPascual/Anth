@@ -22,6 +22,7 @@ Use `bun anth.mjs` from the checkout, or the quoted absolute entry-point path fr
 | `resume` | `--project DIR`, optionally `--clear-stale-lock`; saved approval/model/mode/budgets constrain continuation |
 | `verify` | `--project DIR`, optionally `--clear-stale-lock` after reviewed cleanup; diagnostic required checks, no task acceptance |
 | `status`, `report` | `--project DIR`; read-only status (optional `--format json` on `status`); `report --format json\|markdown\|csv` gives projected events/metrics; default report retains status JSON |
+| `trace` | `--project DIR`; optional `--run-id UUID`, `--file NAME`, `--last`, `--format text\|json`; read-only viewer for redacted local traces under `<git-dir>/anth/traces/` (no locks) |
 | `accept` | `--project DIR --approve`; explicit owner acceptance only after current verified proof |
 
 Budgets: `--max-tasks` (3), `--max-attempts` (3 including first attempt), `--max-invocations` (9), `--attempt-timeout-ms` (300000), `--total-timeout-ms` (1800000 including downtime). Optional `--max-observed-tokens N` gates another invocation from returned valid totals; it is not a billing cap and an active call may overshoot. No run dry-run, interactive task wizard, automatic skill installer or cancel command is implemented. Use Ctrl+C for current owned work. Project commands other than init expect the actual root when invoked from elsewhere.
