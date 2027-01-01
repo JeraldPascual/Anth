@@ -84,9 +84,11 @@ Run an approved task queue (see [docs/execution.md](docs/execution.md) for the q
 anth plan --project "../my-project" --tickets "../my-project/.scratch/feature/issues" --dry-run
 anth plan --project "../my-project" --tickets "../my-project/.scratch/feature/issues" --out "../my-project/tasks.json" --approve
 
-# Optional: isolate a parallel queue onto a new linked Git worktree
+# Optional: isolate a parallel queue onto a new linked Git worktree, inspect, or clean it up
 anth spawn --project "../my-project" --branch feature/example --dry-run
-anth spawn --project "../my-project" --branch feature/example --tasks "../my-project/tasks.json" --run --approve
+anth spawn --project "../my-project" --branch feature/example --tasks "../my-project/tasks.json" --run --trace --approve
+anth worktrees --project "../my-project"
+anth clean --project "../my-project" --branch feature/example --dry-run
 
 # Run in the current checkout (traces save automatically on failure; pass --trace for always)
 anth run --project "../my-project" --tasks "../my-project/tasks.json" --branch fix/example --approve --trace
@@ -104,7 +106,8 @@ anth accept --project "../my-project" --approve
 | `policy` | Views or updates the private local execution policy (`~/.anth/execution.json`) |
 | `init` | Creates or approves `.anth-project.json` at the enclosing Git worktree root |
 | `plan` | Compiles local Markdown tickets into a validated v1 `tasks.json` draft (preview by default; `--out` requires `--approve`) |
-| `spawn` | Creates an isolated linked Git worktree for a parallel branch/queue (`--run` launches `run` inside it) |
+| `spawn` | Creates an isolated linked Git worktree for a parallel branch/queue (`--run` launches `run` inside it, supporting `--trace`) |
+| `worktrees` / `clean` | Lists all Git worktrees with read-only Anth status (`worktrees`), or safely removes a linked worktree while preserving its Git branch (`clean --approve`) |
 | `verify` | Runs required project checks deterministically without invoking a model |
 | `run` / `resume` | Executes or resumes an approved task queue within saved limits (supports `--trace [off\|on-failure\|always]`, default `on-failure`) |
 | `status` / `report` | Reads canonical run state (`status --format json`) or exports derived JSON/Markdown/CSV reports with trace metadata |
@@ -112,7 +115,7 @@ anth accept --project "../my-project" --approve
 
 ## Current status and honest limits
 
-- **Validated on Windows CI:** 113 native Bun tests across 10 files covering installer safety, Git HEAD/index drift detection, persisted proof validation, verifier process recovery, bounded correction loops, redacted trace auditing, post-compaction recovery, deterministic ticket compilation, isolated worktree spawning, doc-drift hints, and metadata-only reporting. See [evaluation/README.md](evaluation/README.md) and [evaluation/summary.md](evaluation/summary.md).
+- **Validated on Windows CI:** 116 native Bun tests across 11 files covering installer safety, Git HEAD/index drift detection, persisted proof validation, verifier process recovery, bounded correction loops, redacted trace auditing, post-compaction recovery, deterministic ticket compilation, isolated worktree spawning/lifecycle cleanup, doc-drift hints, and metadata-only reporting. See [evaluation/README.md](evaluation/README.md) and [evaluation/summary.md](evaluation/summary.md).
 - **No free lunch on tiny tasks:** In three paired comparisons on small tasks, both direct AGY and Anth-managed AGY passed on the first attempt, and direct AGY was faster in all three. Use the controller for scope guardrails, verification proof, and recovery — not trivial one-line edits.
 - **Scope boundaries:**
   - Serial execution per worktree (use `anth spawn` to isolate parallel queues onto separate linked Git worktrees and branches).
