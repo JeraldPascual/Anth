@@ -1,13 +1,13 @@
 import {
-  constants, copyFileSync, existsSync, lstatSync, mkdirSync,
+  constants, copyFileSync, existsSync, mkdirSync,
   readFileSync, renameSync, unlinkSync, writeFileSync,
 } from 'node:fs';
-import { createHash, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { homedir, release } from 'node:os';
 import { delimiter, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { acquireLock, atomicJson, readJson } from './lib/local.mjs';
+import { acquireLock, atomicJson, hash, inspect, plainPath, readJson } from './lib/local.mjs';
 import { elevated } from './lib/process.mjs';
 import { readPolicy } from './lib/policy.mjs';
 
@@ -48,54 +48,29 @@ function parseArguments(argumentsList) {
   return { command, destination: resolve(destination), dryRun, clearStaleLock };
 }
 
-function inspectPath(path) {
-  try {
-    return lstatSync(path);
-  } catch (error) {
-    if (error.code === 'ENOENT') return null;
-    throw error;
-  }
-}
-
-function assertUnlinkedPath(path) {
-  let currentPath = resolve(path);
-  while (true) {
-    if (inspectPath(currentPath)?.isSymbolicLink()) {
-      throw new Error(`Linked path refused: ${currentPath}`);
-    }
-    const parentPath = dirname(currentPath);
-    if (parentPath === currentPath) return;
-    currentPath = parentPath;
-  }
-}
-
 function assertStateLayout(stateDirectory) {
   const directories = [stateDirectory, join(stateDirectory, 'backups'), join(stateDirectory, 'staging')];
   const files = ['manifest.json', 'manifest.pending.json', 'manifest.previous.json', 'operation.json', 'lock', 'lock.reclaim'];
   for (const path of directories) {
-    assertUnlinkedPath(path);
-    if (inspectPath(path) && !inspectPath(path).isDirectory()) {
+    plainPath(path);
+    if (inspect(path) && !inspect(path).isDirectory()) {
       throw new Error(`Expected a state directory: ${path}`);
     }
   }
   for (const name of files) {
     const path = join(stateDirectory, name);
-    assertUnlinkedPath(path);
-    if (inspectPath(path) && !inspectPath(path).isFile()) {
+    plainPath(path);
+    if (inspect(path) && !inspect(path).isFile()) {
       throw new Error(`Expected a state file: ${path}`);
     }
   }
 }
 
-function contentHash(content) {
-  return createHash('sha256').update(content).digest('hex');
-}
-
 function fileHash(path) {
-  const item = inspectPath(path);
+  const item = inspect(path);
   if (!item) return null;
   if (!item.isFile()) throw new Error(`Expected a file: ${path}`);
-  return contentHash(readFileSync(path));
+  return hash(readFileSync(path));
 }
 
 function checkoutReferences() {
@@ -128,7 +103,7 @@ function loadDesiredFiles() {
 }
 
 function readManifest(manifestPath, allowedPaths) {
-  if (!inspectPath(manifestPath)) return { files: new Map(), hash: null };
+  if (!inspect(manifestPath)) return { files: new Map(), hash: null };
   const bytes = readFileSync(manifestPath);
   let manifest;
   try {
@@ -149,7 +124,7 @@ function readManifest(manifestPath, allowedPaths) {
     }
     installedFiles.set(entry.path, { path: entry.path, hash: entry.hash });
   }
-  return { files: installedFiles, hash: contentHash(bytes) };
+  return { files: installedFiles, hash: hash(bytes) };
 }
 
 function repairOperation(destinationRoot, stateDirectory, allowedPaths, dryRun) {
@@ -170,24 +145,24 @@ function repairOperation(destinationRoot, stateDirectory, allowedPaths, dryRun) 
     }
     seen.add(change.path);
     const target = join(destinationRoot, change.path);
-    assertUnlinkedPath(target);
+    plainPath(target);
     const current = fileHash(target);
     if (current !== change.before && current !== change.after) {
       throw new Error(`Recovery conflict: ${target}. Unexpected edits preserved.`);
     }
     if (change.before !== null) {
       const backup = join(stateDirectory, 'backups', intent.id, change.path);
-      assertUnlinkedPath(backup);
+      plainPath(backup);
       if (fileHash(backup) !== change.before) throw new Error('Recovery backup is missing or invalid.');
     }
-    assertUnlinkedPath(join(stateDirectory, 'staging', intent.id, 'restore', change.path));
+    plainPath(join(stateDirectory, 'staging', intent.id, 'restore', change.path));
   }
   let originalManifest = null;
   let originalEntries = [];
   if (intent.manifestBefore !== null) {
     if (typeof intent.manifestBefore !== 'string') throw new Error('Invalid recovery manifest.');
     originalManifest = Buffer.from(intent.manifestBefore, 'base64');
-    if (contentHash(originalManifest) !== intent.manifestHash) throw new Error('Recovery manifest hash mismatch.');
+    if (hash(originalManifest) !== intent.manifestHash) throw new Error('Recovery manifest hash mismatch.');
     const original = JSON.parse(originalManifest.toString('utf8').replace(/^\uFEFF/, ''));
     if (original.version !== 1 || !Array.isArray(original.files)
       || original.files.some(entry => !allowedPaths.has(entry.path) || !/^[a-f0-9]{64}$/.test(entry.hash))
@@ -202,7 +177,7 @@ function repairOperation(destinationRoot, stateDirectory, allowedPaths, dryRun) 
     if (change.after === null) entries.delete(change.path);
     else entries.set(change.path, { path: change.path, hash: change.after });
     const files = [...entries.values()].sort((left, right) => left.path.localeCompare(right.path));
-    expectedManifests.add(contentHash(JSON.stringify({ version: 1, files }, null, 2) + '\n'));
+    expectedManifests.add(hash(JSON.stringify({ version: 1, files }, null, 2) + '\n'));
   }
   if (!expectedManifests.has(fileHash(join(stateDirectory, 'manifest.json')))) {
     throw new Error('Recovery conflict: ownership manifest changed unexpectedly; preserve it for review.');
@@ -237,7 +212,7 @@ function planChanges(command, destinationRoot, desiredFiles, installedFiles) {
 
   for (const relativePath of relativePaths) {
     const destinationPath = join(destinationRoot, relativePath);
-    assertUnlinkedPath(destinationPath);
+    plainPath(destinationPath);
     const previousHash = fileHash(destinationPath);
     const installed = installedFiles.get(relativePath);
     let action;
@@ -249,7 +224,7 @@ function planChanges(command, destinationRoot, desiredFiles, installedFiles) {
       const shouldRemove = command === 'uninstall' || !desiredFiles.has(relativePath);
       if (shouldRemove) {
         action = previousHash === null ? 'forget' : 'remove';
-      } else if (previousHash === contentHash(desiredFiles.get(relativePath))) {
+      } else if (previousHash === hash(desiredFiles.get(relativePath))) {
         action = 'keep';
       } else {
         action = 'replace';
@@ -285,7 +260,7 @@ function applyChanges(plan, desiredFiles, stateDirectory, installation) {
       throw new Error('Manifest changed during planning; retry after the other operation finishes.');
     }
     for (const change of plan) {
-      assertUnlinkedPath(change.destinationPath);
+      plainPath(change.destinationPath);
       if (fileHash(change.destinationPath) !== change.previousHash) {
         throw new Error(`File changed during planning: ${change.destinationPath}`);
       }
@@ -309,7 +284,7 @@ function applyChanges(plan, desiredFiles, stateDirectory, installation) {
         mkdirSync(dirname(staged), { recursive: true });
         writeFileSync(staged, content, { flag: 'wx' });
       }
-      changes.push({ path: change.relativePath, before: change.previousHash, after: removing ? null : contentHash(content) });
+      changes.push({ path: change.relativePath, before: change.previousHash, after: removing ? null : hash(content) });
     }
     const journalPath = join(stateDirectory, 'operation.json');
     atomicJson(journalPath, {
@@ -325,7 +300,7 @@ function applyChanges(plan, desiredFiles, stateDirectory, installation) {
         const content = desiredFiles.get(change.relativePath);
         mkdirSync(dirname(change.destinationPath), { recursive: true });
         renameSync(join(stateDirectory, 'staging', id, change.relativePath), change.destinationPath);
-        installation.files.set(change.relativePath, { path: change.relativePath, hash: contentHash(content) });
+        installation.files.set(change.relativePath, { path: change.relativePath, hash: hash(content) });
       }
       saveManifest(stateDirectory, installation.files);
     }
@@ -343,7 +318,7 @@ function findExecutable(name) {
   for (const directory of (process.env.PATH || '').split(delimiter).filter(Boolean)) {
     for (const extension of extensions) {
       const candidate = join(directory.replace(/^"|"$/g, ''), name + extension);
-      if (inspectPath(candidate)?.isFile()) return candidate;
+      if (inspect(candidate)?.isFile()) return candidate;
     }
   }
   return null;
