@@ -551,6 +551,60 @@ test('Windows timeout stops the owned process tree', async () => {
   expect(processAlive(pid)).toBe(false);
 });
 
+test('expired deadline right before verify or agent attempt stops cleanly instead of throwing', async () => {
+  const project = loadProject(fixture.project);
+  let completed = 0;
+  const evidence = await verify(project, ['a'], {
+    timeoutMs: 15,
+    onStart: () => {
+      const end = Date.now() + 25;
+      while (Date.now() < end) {}
+    },
+    onComplete: () => { completed++; },
+  });
+  expect(evidence.status).toBe('failed');
+  expect(evidence.results).toEqual([{ id: 'a', required: true, status: 'not_run' }]);
+  expect(completed).toBe(1);
+
+  atomicJson(fixture.queue, { version: 1, tasks: [fixture.tasks[0]] });
+  let calls = 0;
+  const status = await runManaged(options({ totalTimeoutMs: 1 }), async () => {
+    calls++;
+    return { status: 'responded' };
+  });
+  expect(status.status).toBe('blocked');
+  expect(status.reason).toBe('total_timeout');
+  expect(calls).toBe(0);
+});
+
+test('protectedPaths directory entries block edits inside that directory and reject Windows case-bypass contracts', async () => {
+  mkdirSync(join(fixture.project, 'guarded'), { recursive: true });
+  writeFileSync(join(fixture.project, 'guarded', 'secret.cjs'), 'exports.value = 0;\n');
+  atomicJson(join(fixture.project, configName), {
+    ...fixture.config,
+    protectedPaths: [configName, 'verify.cjs', 'guarded'],
+  });
+  atomicJson(fixture.queue, {
+    version: 1,
+    tasks: [{ id: 'g', title: 'Try guarded edit', acceptance: ['guarded stays safe'], paths: ['guarded/'], checks: ['a'], dependsOn: [] }],
+  });
+  const status = await runManaged(options({ branch: 'fix/guarded-dir' }), async () => {
+    writeFileSync(join(fixture.project, 'guarded', 'secret.cjs'), 'exports.value = 1;\n');
+    return { status: 'responded' };
+  });
+  expect(status.status).toBe('blocked');
+  expect(status.tasks[0].reason).toBe('scope_or_contract_changed');
+
+  if (process.platform === 'win32') {
+    atomicJson(fixture.queue, {
+      version: 1,
+      tasks: [{ id: 'c', title: 'Try uppercase contract', acceptance: ['rejected'], paths: ['.ANTH-PROJECT.JSON'], checks: ['a'], dependsOn: [] }],
+    });
+    await expect(runManaged(options({ branch: 'fix/case-contract' }), async () => ({ status: 'responded' })))
+      .rejects.toThrow('verification contract');
+  }
+});
+
 test('hashFile streams large files identically to SHA-256 and workingTree caches verified directories', () => {
   const nested = join(fixture.project, 'assets', 'nested');
   mkdirSync(nested, { recursive: true });
