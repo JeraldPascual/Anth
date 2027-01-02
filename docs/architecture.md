@@ -73,7 +73,7 @@ flowchart TD
     Missing[Missing optional skills] --> Fallback[Use ordinary instructions or explicit restoration]
 ```
 
-Workflow mappings currently live in readable instructions, not an executable workflow-profile registry. Skills are optional and product-loaded. Source records do not install or activate them. Core fixture execution requires no external skill pack.
+Workflow mappings live in readable instructions and the seven-character crew registry (`shared/crew/` and [lib/crew.mjs](../lib/crew.mjs)), inspected read-only via `anth crew`. For managed queues, optional task `role` and `model` fields flow from `anth plan` into role-tailored prompts and model fallback inside `anth run`, while `anth reflect` mines saved traces read-only to propose structural checks first and concise rules last. Skills remain optional and product-loaded; source records do not install or activate them. Core fixture execution requires no external skill pack.
 
 ## Adapter boundary
 

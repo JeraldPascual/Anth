@@ -123,17 +123,17 @@ anth accept --project "../my-project" --approve
 | `install` / `update` / `uninstall` / `repair` | Manages the seven owned files with dry-run, hash checks, backups, and rollback |
 | `policy` | Views or updates the private local execution policy (`~/.anth/execution.json`) |
 | `init` | Creates or approves `.anth-project.json` at the enclosing Git worktree root |
-| `plan` | Compiles local Markdown tickets into a validated v1 `tasks.json` draft (preview by default; `--out` requires `--approve`) |
+| `plan` | Compiles local Markdown tickets into a validated v1 `tasks.json` draft, supporting optional `Role` (`backend`, `frontend`, `fullstack`, `review` or aliases `forge`, `pixel`, `sentinel`) and `Model` metadata (preview by default; `--out` requires `--approve`) |
 | `spawn` | Creates an isolated linked Git worktree for a parallel branch/queue (`--link-deps` links `node_modules`; `--run` launches `run` inside it, supporting `--trace`) |
 | `worktrees` / `clean` | Lists all Git worktrees with read-only Anth status (`worktrees`), or safely removes a linked worktree while preserving its Git branch (`clean --approve`) |
 | `verify` | Runs required project checks deterministically without invoking a model |
-| `run` / `resume` | Executes or resumes an approved task queue within saved limits (supports `--trace [off\|on-failure\|always]`, default `on-failure`) |
-| `status` / `report` / `trace` | Reads canonical run state (`status --format json`), exports derived JSON/Markdown/CSV reports (`report`), or displays a readable local trace (`trace [--last]`) |
+| `run` / `resume` | Executes or resumes an approved task queue within saved limits (role-tailored prompts + per-task model fallback overridden by `--model`; supports `--trace [off\|on-failure\|always]`, default `on-failure`) |
+| `status` / `report` / `trace` / `reflect` | Reads canonical run state (`status --format json`), exports derived reports (`report`), displays a readable trace (`trace [--last]`), or mines traces for recurring structural checks and post-compaction readiness (`reflect`) |
 | `accept` / `archive` | Records separate human acceptance after checks pass (`accept --approve`), or safely retires a stale/finished run to `run-<id>.json` (`archive --approve`) |
 
 ## Current status and honest limits
 
-- **Validated on Windows & Linux CI:** 124 native Bun tests across 12 files (plus observed-artifacts check) running on both `windows-latest` and `ubuntu-latest`, covering installer safety, Git HEAD/index drift detection, persisted proof validation, verifier process recovery, bounded correction loops, redacted trace auditing/viewing, post-compaction recovery, deterministic ticket compilation, isolated worktree spawning/lifecycle cleanup (including `--link-deps` safe linking/unlinking), large-repo preflight warnings (`> 10,000` files), stale run archiving, doc-drift hints, and metadata-only reporting. See [evaluation/README.md](evaluation/README.md) and [evaluation/summary.md](evaluation/summary.md).
+- **Validated on Windows & Linux CI:** 133 native Bun tests across 14 files (plus observed-artifacts check) running on both `windows-latest` and `ubuntu-latest`, covering installer safety, Git HEAD/index drift detection, persisted proof validation, verifier process recovery, bounded correction loops, redacted trace auditing/viewing, post-compaction recovery, deterministic role-aware ticket compilation and execution (`crew`, `plan`, `run`), read-only brainmaxxing trace reflection (`reflect`), isolated worktree spawning/lifecycle cleanup (including `--link-deps` safe linking/unlinking), large-repo preflight warnings (`> 10,000` files), stale run archiving, doc-drift hints, and metadata-only reporting. See [evaluation/README.md](evaluation/README.md) and [evaluation/summary.md](evaluation/summary.md).
 - **No free lunch on tiny tasks:** In three paired comparisons on small tasks, both direct AGY and Anth-managed AGY passed on the first attempt, and direct AGY was faster in all three. Use the controller for scope guardrails, verification proof, and recovery — not trivial one-line edits.
 - **Scope boundaries:**
   - Serial execution per worktree (use `anth spawn` to isolate parallel queues onto separate linked Git worktrees and branches).
