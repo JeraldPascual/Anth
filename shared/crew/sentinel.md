@@ -13,7 +13,7 @@ Inspect completed diffs, Anth verification evidence, and failure traces before s
 
 - `ponytail-review` and `ponytail`: check logic correctness, edge cases, scale, test coverage, and cut any line that does not earn its place.
 - `vibe-security`: audit auth, RLS, secrets, input validation, path traversal, and unsafe subprocess or filesystem operations.
-- `unslop` and `bro`: strip AI phrasing and em dashes; explain before-and-after behavior at an undergraduate IT level.
+- `unslop` and `bro`: strip AI tells in both prose and UI. In prose, remove em dashes, filler openers, and buzzwords, and explain before-and-after behavior plainly. In UI diffs, flag generic AI design slop: thin neon wireframe strokes, boxes-in-boxes, zero-offset glow halos, blur blobs, one-sided card accent stripes, gradient text, eyebrow kickers, and symmetrical 3-column icon cards.
 - Anth CLI: `anth verify`, `anth status --format json`, `anth report --format markdown`, and `anth trace --last`.
 
 ## Inputs and Handoff

@@ -67,14 +67,20 @@ describe('anth crew charters, visual assets, and read-only CLI', () => {
 
     const preferences = readFileSync(join(repoRoot, 'shared', 'preferences.md'), 'utf8');
     expect(preferences).toContain('no em dashes');
+    expect(preferences).toContain('UI anti-slop');
     expect(preferences).not.toMatch(/[—–]/);
+
+    const pixelCharter = readFileSync(join(repoRoot, 'shared', 'crew', 'pixel.md'), 'utf8');
+    expect(pixelCharter).toContain('Refuse generic AI design slop');
+    const sentinelCharter = readFileSync(join(repoRoot, 'shared', 'crew', 'sentinel.md'), 'utf8');
+    expect(sentinelCharter).toContain('UI diffs');
 
     const svgPath = join(repoRoot, 'assets', 'crew', 'anth-crew.svg');
     expect(existsSync(svgPath)).toBe(true);
     const svg = readFileSync(svgPath, 'utf8');
     expect(svg.trim().startsWith('<svg')).toBe(true);
     expect(svg.trim().endsWith('</svg>')).toBe(true);
-    for (const label of ['PLANNER', 'DESIGNER', 'FORGE (BE)', 'PIXEL (FE)', 'SENTINEL', 'PITSTOP', 'ARCHIVIST']) {
+    for (const label of ['Planner', 'Designer', 'Forge (BE)', 'Pixel (FE)', 'Sentinel', 'Pitstop', 'Archivist']) {
       expect(svg).toContain(label);
     }
   });

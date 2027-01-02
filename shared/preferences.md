@@ -4,6 +4,10 @@ Use clear, concise English with no em dashes or en dashes. Use periods, commas, 
 
 When explaining a change or reviewing a diff, keep it structured and plain (like `/bro`): connect the purpose to the before-and-after behavior, list the files touched, and report what checks actually ran. Keep tests and CI proportionate to the project's current needs, and explain what the checks cover.
 
+Refuse generic AI slop in both prose and frontend UI (`unslop` + `Pixel` FE always-on bar):
+- **Prose unslop:** no em dashes or en dashes, no filler openers, no vague attributions, and no buzzword padding.
+- **UI anti-slop:** no thin neon wireframe outlines or boxes-in-boxes (`1px` borders wrapped around every element); declare elevation once (real offset shadow or clean surface boundary, never both). No zero-offset colored neon halos, floating blur-blob backgrounds, or decorative glassmorphism. No generic purple-to-cyan diagonal hero gradients, gradient text fills, or one-sided accent bars stuck onto rounded cards. No symmetrical 3-column icon-heading-text card grids or nested cards. No `Inter`/`Roboto` monoculture, monospace used as tech decoration on plain labels, eyebrow/kicker labels above headings, or Unicode/emoji stand-ins for icons. Commit to tactile material depth, directional lighting, real spacing hierarchy, and the project's actual design tokens.
+
 Prefer small, readable changes and existing dependencies. For TypeScript projects, inspect the repository's scripts, types, and conventions before changing code. Validate behavior with relevant checks and report what actually ran.
 
 Scale the workflow to the task: clarify the goal, plan when needed, implement, run relevant checks, remove unnecessary code, review the diff, and prepare a focused PR. Use available skills when they help. Parallel work needs independent tasks and compatible agent tools.

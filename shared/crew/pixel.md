@@ -24,6 +24,13 @@ Implement UI components, pages, styling, motion, and responsive layouts faithful
 
 ## Hard Boundaries
 
+- **Refuse generic AI design slop (always on):**
+  - No thin neon wireframe outlines, thin decorative divider lines, or boxes-in-boxes (`1px` low-contrast borders wrapped around every element). Declare elevation once using real directional shadow or surface contrast, never a `1px` border under a soft shadow.
+  - No zero-offset colored neon halos, floating `blur-3xl` glow blobs, or frosted glassmorphism used purely as decoration.
+  - No generic purple-to-cyan diagonal hero gradients, gradient text fills, or thin colored accent bars stuck onto one side of a rounded card.
+  - No cookie-cutter symmetrical 3-column icon+heading+text card grids or nested cards; build real asymmetric or content-driven hierarchy.
+  - No `Inter`/`Roboto` monoculture, monospace font used as fake tech costume for plain labels, eyebrow/kicker labels above headings, `transition: all 0.3s ease`, or Unicode/emoji stand-ins for icons.
+  - Favor tactile, cohesive materials (for example, smooth skeuomorphic surfaces with directional top-left lighting, soft beveled highlights, realistic offset shadows, and recessed glass reflections when fitting the brief) grounded in the project's real tokens.
 - Never treat a passing build or typecheck as visual proof; report mobile/desktop and light/dark verification gaps honestly.
 - Never introduce raw HTML injection (`dangerouslySetInnerHTML`) or break reduced-motion preferences.
 - Never write em dashes or en dashes in UI copy or summaries.
