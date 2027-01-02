@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { acquireLock, atomicJson, hash, hashFile, plainPath, processAlive, readJson } from '../lib/local.mjs';
-import { configName, git, initialize, isValidBranchName, loadProject, stateDirectory, verify, workingTree } from '../lib/project.mjs';
+import { configName, countWorkingTreeFiles, git, initialize, isValidBranchName, LARGE_REPO_WARN_THRESHOLD, largeRepoWarning, loadProject, stateDirectory, verify, workingTree } from '../lib/project.mjs';
 import { acceptRun, formatFeedback, projectStatus, runManaged } from '../lib/run.mjs';
 import { decodeAgentResult, decodeAgentStream, filterAgentEvents } from '../lib/agy.mjs';
 import { runProcess } from '../lib/process.mjs';
@@ -655,4 +655,51 @@ test('branch validation rejects trailing slashes consistently in runManaged and 
   atomicJson(fixture.queue, { version: 1, tasks: [fixture.tasks[0]] });
   await expect(runManaged(options({ branch: 'fix/bad/' }), async () => ({ status: 'responded' })))
     .rejects.toThrow('Invalid feature/fix branch name');
+});
+
+test('large-repo preflight helper warns without blocking initialize or runManaged', async () => {
+  expect(LARGE_REPO_WARN_THRESHOLD).toBe(10_000);
+  const count = countWorkingTreeFiles(fixture.project);
+  expect(count).toBeGreaterThan(0);
+
+  expect(largeRepoWarning(fixture.project, count).warning).toBeNull();
+  const warned = largeRepoWarning(fixture.project, count - 1);
+  expect(warned.count).toBe(count);
+  expect(warned.warning).toContain('Large repository detected');
+
+  // initialize() includes warnings in JSON output without blocking creation
+  const initRepo = join(fixture.root, 'init-large');
+  mkdirSync(initRepo);
+  git(initRepo, ['init', '--initial-branch=main']);
+  writeFileSync(join(initRepo, 'a.txt'), 'a');
+  writeFileSync(join(initRepo, 'b.txt'), 'b');
+  const logged = [];
+  const origLog = console.log;
+  console.log = line => logged.push(line);
+  try {
+    initialize(initRepo, true, false, { largeRepoThreshold: 1 });
+  } finally {
+    console.log = origLog;
+  }
+  const initJson = JSON.parse(logged.join('\n'));
+  expect(initJson.trackedFiles).toBe(2);
+  expect(initJson.warnings).toHaveLength(1);
+  expect(initJson.warnings[0]).toContain('Large repository detected');
+
+  // runManaged() logs a warning to stderr and still completes normally
+  atomicJson(fixture.queue, { version: 1, tasks: [fixture.tasks[0]] });
+  const errors = [];
+  const origErr = console.error;
+  console.error = line => errors.push(line);
+  let report;
+  try {
+    report = await runManaged(options({ largeRepoThreshold: 1 }), async () => {
+      fixed('a');
+      return { status: 'responded' };
+    });
+  } finally {
+    console.error = origErr;
+  }
+  expect(report.status).toBe('needs_review');
+  expect(errors.some(line => line.includes('Large repository detected'))).toBe(true);
 });
