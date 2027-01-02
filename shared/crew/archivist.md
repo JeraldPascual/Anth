@@ -19,7 +19,7 @@ Own both short-term session continuity and long-term cross-session learning:
 - `reflect`: mine transcripts and traces for durable learnings, separating Accepted, Rejected (one-offs), and Structural Backlog.
 - `correct` and `principle-encode-lessons-in-structure`: push recurring failure classes up to architecture, types, lints, or tests first.
 - `recall`: reconstruct recent working context across threads and live Git/PR state when picking up an older topic.
-- Anth CLI: `anth status --format json`, `anth trace --last`, `anth report`, and `anth reflect` (PR 3).
+- Anth CLI: `anth status --format json`, `anth trace --last`, `anth report`, and `anth reflect`.
 
 ## Inputs and Handoff
 
