@@ -32,7 +32,23 @@ flowchart TD
 5. **Long-session safety** — after `/compact` or auto-compaction, the global `/anth` rule (or optional `PreInvocation` hook) re-grounds the agent with `AGENTS.md`, `HANDOFF.md`, `.anth-project.json`, and `anth status --format json`.
 6. **Review and accept** — Anth stops at `needs_review` with test proof, `anth report` trace metadata, and a read-only `docsHint` if source changed without doc updates. Review the diff and run `anth accept --approve`.
 
-Tiny one-line edits skip the controller and stay in normal chat. You don't have to memorize the flags — approve the gates in plain English and the agent runs them for you.
+Tiny one-line edits skip the controller and stay in normal chat. You don't have to memorize the flags; approve the gates in plain English and the agent runs them for you.
+
+## Meet the Anth crew
+
+Anth uses a two-layer setup: seven named specialist characters run interactively for planning, design tradeoffs, auditing, shipping, and memory hygiene, while the Bun CLI enforces real checks, worktrees, and traces. Run `anth crew` to view the live roster and installed skill readiness in your terminal, or `anth crew --role <id>` to inspect a single charter under [shared/crew/](shared/crew/README.md).
+
+![Anth seven-character crew roster styled in dark plum, Petronas teal, and royal violet](assets/crew/anth-crew.svg)
+
+| Character | Badge | Stage | Accent | Default Model | Charter |
+| --- | --- | --- | --- | --- | --- |
+| **Planner** | `[◉_◉]` | Clarify & Spec (`grill-me`, `to-spec`, `bro`) | `#00dfd8` | Neon High / XHigh | [planner.md](shared/crew/planner.md) |
+| **Designer** | `[◇_◇]` | Architecture & Tickets (`arena`, `to-tickets`, `anth plan`) | `#38efad` | Neon High / XHigh | [designer.md](shared/crew/designer.md) |
+| **Forge (BE)** | `[▪_▪]` | Backend Build (`tdd`, `backend-rules`, `vibe-security`) | `#a855f7` | Helium Medium | [forge.md](shared/crew/forge.md) |
+| **Pixel (FE)** | `[✦_✦]` | Frontend Build (`frontend-rules`, `better-*`, `impeccable`) | `#5affb8` | Helium Medium | [pixel.md](shared/crew/pixel.md) |
+| **Sentinel** | `[=◉=]` | Audit & Plain Diff (`ponytail-review`, `vibe-security`, `unslop`) | `#c084fc` | Neon Medium / High | [sentinel.md](shared/crew/sentinel.md) |
+| **Pitstop** | `[▸_◂]` | Sign, PR, CI & Clean (`pocock:pr`, `anth clean`, `docsHint`) | `#00a877` | Helium Medium | [pitstop.md](shared/crew/pitstop.md) |
+| **Archivist** | `[◎_◎]` | Post-Compact Recovery & Brainmaxxing (`reflect`, `correct`, `recall`) | `#7e3cc9` | Neon Medium / High | [archivist.md](shared/crew/archivist.md) |
 
 ## Why Anth
 
@@ -103,6 +119,7 @@ anth accept --project "../my-project" --approve
 | Command | What it does |
 | --- | --- |
 | `doctor` | Checks local runtime, PATH, execution policy, and AGY flags |
+| `crew` | Displays the seven-character Anth crew roster, Portfolio accent palette, model tiers, charters, and live local skill readiness (`--role <id>`, `--format text\|json`, `--no-color`) |
 | `install` / `update` / `uninstall` / `repair` | Manages the seven owned files with dry-run, hash checks, backups, and rollback |
 | `policy` | Views or updates the private local execution policy (`~/.anth/execution.json`) |
 | `init` | Creates or approves `.anth-project.json` at the enclosing Git worktree root |
@@ -131,7 +148,8 @@ anth accept --project "../my-project" --approve
 | --- | --- |
 | [anth.mjs](anth.mjs) | CLI entry point and safe owned-file installer |
 | [lib/](lib/) | Controller loop, verifier, Git fingerprinting, AGY adapter, traces, plan compiler, worktree spawner, process/lock safety, policy, events, reports |
-| [shared/](shared/) | Portable preferences and `/anth` startup skill |
+| [shared/](shared/) | Portable preferences, `/anth` startup skill, and the seven crew charters ([shared/crew/](shared/crew/README.md)) |
+| [assets/](assets/) | Portfolio-themed SVG crew roster banner for docs |
 | [templates/](templates/) | Optional project instruction, README, session-start, and post-compaction hook templates |
 | [tests/](tests/) | Native Bun fixture and regression suites |
 | [evaluation/](evaluation/) | Model-free fixture runner, sanitized historical evidence, and generated charts/reports ([index](evaluation/README.md)) |

@@ -78,6 +78,7 @@ function checkoutReferences() {
   return '\n\n## Anth checkout references\n\n'
     + `- [README](<${markdownPath('README.md')}>)\n`
     + `- [Workflow](<${markdownPath('docs/workflow.md')}>)\n`
+    + `- [Crew charters](<${markdownPath('shared/crew/README.md')}>)\n`
     + `- [Skill sources](<${markdownPath('docs/skills.md')}>)\n`
     + `- [Restore skills](<${markdownPath('docs/restore-skills.md')}>)\n`
     + '\nRead these when using Anth, setting up skills, or needing the detailed workflow. '
@@ -364,6 +365,7 @@ function main() {
     console.log('Version: bun anth.mjs --version');
     console.log('Run: --tasks <queue.json> --approve [--branch fix/name] [--execution supervised|unsandboxed] [--model <id>] [--trace [off|on-failure|always]]');
     console.log('Policy: bun anth.mjs policy [--allow-elevated|--disallow-elevated] [--execution supervised|unsandboxed] [--dry-run] [--destination <directory>]');
+    console.log('Crew:   bun anth.mjs crew [--role <id>] [--format text|json] [--no-color]');
     return;
   }
   if (command === 'doctor') return doctor(destination);
@@ -403,6 +405,8 @@ function main() {
 try {
   if (process.argv[2] === 'policy') {
     (await import('./lib/policy.mjs')).policyCommand(process.argv.slice(3));
+  } else if (process.argv[2] === 'crew') {
+    (await import('./lib/crew.mjs')).crewCommand(process.argv.slice(3));
   } else if (['init', 'plan', 'spawn', 'worktrees', 'clean', 'verify', 'run', 'resume', 'status', 'report', 'trace', 'accept', 'archive'].includes(process.argv[2])) {
     await (await import('./lib/commands.mjs')).projectCommand(process.argv.slice(2));
   } else main();

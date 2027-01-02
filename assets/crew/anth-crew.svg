@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="330" viewBox="0 0 1120 330" role="img" aria-label="Anth seven-character crew roster styled in dark plum, Petronas teal, and royal violet">
+  <defs>
+    <clipPath id="outer-clip">
+      <rect x="0" y="0" width="1120" height="330" rx="14" />
+    </clipPath>
+    <linearGradient id="livery-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00dfd8" />
+      <stop offset="30%" stop-color="#38efad" />
+      <stop offset="65%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#7e3cc9" />
+    </linearGradient>
+    <pattern id="dot-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#00dfd8" fill-opacity="0.11" />
+      <circle cx="10" cy="10" r="1" fill="#c084fc" fill-opacity="0.09" />
+    </pattern>
+    <radialGradient id="glow-planner" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#00dfd8" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#00dfd8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-designer" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#38efad" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#38efad" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-forge" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-pixel" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#5affb8" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#5affb8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-sentinel" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-pitstop" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#00a877" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#00a877" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-archivist" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#7e3cc9" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#7e3cc9" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g clip-path="url(#outer-clip)">
+    <!-- Base canvas -->
+    <rect width="1120" height="330" fill="#0d0519" />
+    <rect width="1120" height="330" fill="url(#dot-grid)" />
+    <!-- Top F1 livery accent bar -->
+    <rect x="0" y="0" width="1120" height="4" fill="url(#livery-bar)" />
+
+    <!-- Header bar -->
+    <circle cx="31" cy="34" r="4" fill="#00dfd8" />
+    <circle cx="31" cy="34" r="8" fill="none" stroke="#00dfd8" stroke-opacity="0.35" stroke-width="1" />
+    <text x="48" y="39" fill="#ffffff" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="1.6">ANTH // CREW ROSTER</text>
+    <text x="242" y="39" fill="#94a3b8" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="11">TWO-LAYER PIPELINE · INTERACTIVE CREW + DETERMINISTIC CLI</text>
+
+    <rect x="888" y="22" width="96" height="22" rx="5" fill="#1e0b38" stroke="#00dfd8" stroke-opacity="0.4" stroke-width="1" />
+    <text x="936" y="37" text-anchor="middle" fill="#00dfd8" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="10" font-weight="700">7 CHARACTERS</text>
+    <rect x="992" y="22" width="105" height="22" rx="5" fill="#1e0b38" stroke="#c084fc" stroke-opacity="0.4" stroke-width="1" />
+    <text x="1044.5" y="37" text-anchor="middle" fill="#c084fc" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="10" font-weight="700">anth crew</text>
+
+    <!-- 1. PLANNER (#00dfd8) -->
+    <g>
+      <rect x="23" y="62" width="144" height="246" rx="10" fill="#140827" stroke="#00dfd8" stroke-opacity="0.38" stroke-width="1" />
+      <rect x="33" y="63" width="124" height="3" rx="1.5" fill="#00dfd8" />
+      <circle cx="95" cy="144" r="52" fill="url(#glow-planner)" />
+      <!-- Bot portrait: radar strategist -->
+      <g transform="translate(95, 146)">
+        <!-- Signal arcs + radar antenna -->
+        <path d="M-8 -44 A10 10 0 0 1 8 -44" fill="none" stroke="#00dfd8" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="0" y1="-26" x2="0" y2="-39" stroke="#00dfd8" stroke-width="2" />
+        <circle cx="0" cy="-41" r="3" fill="#00dfd8" />
+        <!-- Shoulders -->
+        <path d="M-28 46 C-28 31 -18 26 0 26 C18 26 28 31 28 46 Z" fill="#1e0b38" stroke="#00dfd8" stroke-opacity="0.65" stroke-width="1.4" />
+        <rect x="-10" y="34" width="20" height="4" rx="2" fill="#00dfd8" fill-opacity="0.7" />
+        <!-- Neck -->
+        <rect x="-7" y="20" width="14" height="8" rx="2" fill="#2a124e" />
+        <!-- Ear pods -->
+        <rect x="-33" y="-8" width="5" height="16" rx="2.5" fill="#00dfd8" fill-opacity="0.75" />
+        <rect x="28" y="-8" width="5" height="16" rx="2.5" fill="#00dfd8" fill-opacity="0.75" />
+        <!-- Sleek angular head -->
+        <path d="M-24 -25 L24 -25 L29 -14 L29 14 L22 22 L-22 22 L-29 14 L-29 -14 Z" fill="#1c0b36" stroke="#00dfd8" stroke-width="1.8" />
+        <!-- Visor -->
+        <rect x="-22" y="-12" width="44" height="22" rx="6" fill="#080311" stroke="#00dfd8" stroke-opacity="0.45" stroke-width="1" />
+        <!-- Twin radar target eyes -->
+        <circle cx="-10" cy="-1" r="5.5" fill="none" stroke="#00dfd8" stroke-width="1.6" />
+        <circle cx="-10" cy="-1" r="2.2" fill="#00dfd8" />
+        <circle cx="10" cy="-1" r="5.5" fill="none" stroke="#00dfd8" stroke-width="1.6" />
+        <circle cx="10" cy="-1" r="2.2" fill="#00dfd8" />
+        <!-- Mouth telemetry line -->
+        <line x1="-6" y1="15" x2="6" y2="15" stroke="#00dfd8" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round" />
+      </g>
+      <text x="95" y="220" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.8">PLANNER</text>
+      <text x="95" y="237" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5">Clarify / Spec</text>
+      <rect x="47" y="250" width="96" height="20" rx="10" fill="#00dfd8" fill-opacity="0.14" stroke="#00dfd8" stroke-opacity="0.45" stroke-width="1" />
+      <text x="95" y="263.5" text-anchor="middle" fill="#00dfd8" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">NEON HIGH</text>
+      <circle cx="71" cy="291" r="3" fill="#00dfd8" />
+      <text x="79" y="294.5" fill="#94a3b8" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9">#00dfd8</text>
+    </g>
+
+    <!-- 2. DESIGNER (#38efad) -->
+    <g>
+      <rect x="178" y="62" width="144" height="246" rx="10" fill="#140827" stroke="#38efad" stroke-opacity="0.38" stroke-width="1" />
+      <rect x="188" y="63" width="124" height="3" rx="1.5" fill="#38efad" />
+      <circle cx="250" cy="144" r="52" fill="url(#glow-designer)" />
+      <!-- Bot portrait: drafting compass bot -->
+      <g transform="translate(250, 146)">
+        <!-- Twin caliper antennae -->
+        <path d="M-12 -25 L-18 -40" stroke="#38efad" stroke-width="2" stroke-linecap="round" />
+        <path d="M12 -25 L18 -40" stroke="#38efad" stroke-width="2" stroke-linecap="round" />
+        <circle cx="-18" cy="-41" r="2.6" fill="#38efad" />
+        <circle cx="18" cy="-41" r="2.6" fill="#38efad" />
+        <!-- Shoulders -->
+        <path d="M-27 46 L-23 28 L23 28 L27 46 Z" fill="#1e0b38" stroke="#38efad" stroke-opacity="0.65" stroke-width="1.4" />
+        <path d="M-8 34 L0 41 L8 34" fill="none" stroke="#38efad" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Neck -->
+        <rect x="-7" y="21" width="14" height="7" rx="2" fill="#2a124e" />
+        <!-- Hexagonal head -->
+        <polygon points="-20,-26 20,-26 30,-8 30,12 18,22 -18,22 -30,12 -30,-8" fill="#1c0b36" stroke="#38efad" stroke-width="1.8" />
+        <!-- Visor -->
+        <polygon points="-17,-13 17,-13 22,-2 17,10 -17,10 -22,-2" fill="#080311" stroke="#38efad" stroke-opacity="0.45" stroke-width="1" />
+        <!-- Diamond eyes -->
+        <polygon points="-10,-7 -5,-2 -10,3 -15,-2" fill="#38efad" />
+        <polygon points="10,-7 15,-2 10,3 5,-2" fill="#38efad" />
+        <!-- Subtle grid center mark -->
+        <line x1="0" y1="-6" x2="0" y2="2" stroke="#38efad" stroke-opacity="0.35" stroke-width="1" />
+        <line x1="-5" y1="15" x2="5" y2="15" stroke="#38efad" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" />
+      </g>
+      <text x="250" y="220" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.8">DESIGNER</text>
+      <text x="250" y="237" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5">Arena / Tickets</text>
+      <rect x="202" y="250" width="96" height="20" rx="10" fill="#38efad" fill-opacity="0.14" stroke="#38efad" stroke-opacity="0.45" stroke-width="1" />
+      <text x="250" y="263.5" text-anchor="middle" fill="#38efad" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">NEON HIGH</text>
+      <circle cx="226" cy="291" r="3" fill="#38efad" />
+      <text x="234" y="294.5" fill="#94a3b8" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9">#38efad</text>
+    </g>
+
+    <!-- 3. FORGE (BE) (#a855f7) -->
+    <g>
+      <rect x="333" y="62" width="144" height="246" rx="10" fill="#140827" stroke="#a855f7" stroke-opacity="0.42" stroke-width="1" />
+      <rect x="343" y="63" width="124" height="3" rx="1.5" fill="#a855f7" />
+      <circle cx="405" cy="144" r="52" fill="url(#glow-forge)" />
+      <!-- Bot portrait: heavy industrial backend builder -->
+      <g transform="translate(405, 146)">
+        <!-- Top crown ridge -->
+        <rect x="-14" y="-33" width="28" height="7" rx="2" fill="#2a124e" stroke="#a855f7" stroke-width="1.5" />
+        <!-- Heavy shoulders -->
+        <path d="M-32 46 L-30 28 L-18 25 L18 25 L30 28 L32 46 Z" fill="#1e0b38" stroke="#a855f7" stroke-opacity="0.7" stroke-width="1.5" />
+        <rect x="-13" y="33" width="26" height="6" rx="1.5" fill="#080311" stroke="#a855f7" stroke-opacity="0.6" stroke-width="1" />
+        <rect x="-10" y="35" width="12" height="2" rx="1" fill="#a855f7" />
+        <!-- Side bolts -->
+        <rect x="-34" y="-6" width="6" height="14" rx="1.5" fill="#a855f7" fill-opacity="0.8" />
+        <rect x="28" y="-6" width="6" height="14" rx="1.5" fill="#a855f7" fill-opacity="0.8" />
+        <!-- Squared armored head -->
+        <rect x="-28" y="-26" width="56" height="48" rx="6" fill="#1c0b36" stroke="#a855f7" stroke-width="1.9" />
+        <!-- Heavy brow visor -->
+        <rect x="-22" y="-12" width="44" height="19" rx="3" fill="#080311" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1" />
+        <!-- Squared core eyes -->
+        <rect x="-15" y="-7" width="10" height="9" rx="2" fill="#a855f7" />
+        <rect x="5" y="-7" width="10" height="9" rx="2" fill="#a855f7" />
+        <!-- Grill vents -->
+        <line x1="-10" y1="14" x2="-4" y2="14" stroke="#a855f7" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round" />
+        <line x1="4" y1="14" x2="10" y2="14" stroke="#a855f7" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round" />
+      </g>
+      <text x="405" y="220" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.8">FORGE (BE)</text>
+      <text x="405" y="237" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5">Backend Build</text>
+      <rect x="357" y="250" width="96" height="20" rx="10" fill="#a855f7" fill-opacity="0.16" stroke="#a855f7" stroke-opacity="0.5" stroke-width="1" />
+      <text x="405" y="263.5" text-anchor="middle" fill="#c084fc" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">HELIUM MED</text>
+      <circle cx="381" cy="291" r="3" fill="#a855f7" />
+      <text x="389" y="294.5" fill="#94a3b8" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9">#a855f7</text>
+    </g>
+
+    <!-- 4. PIXEL (FE) (#5affb8) -->
+    <g>
+      <rect x="488" y="62" width="144" height="246" rx="10" fill="#140827" stroke="#5affb8" stroke-opacity="0.38" stroke-width="1" />
+      <rect x="498" y="63" width="124" height="3" rx="1.5" fill="#5affb8" />
+      <circle cx="560" cy="144" r="52" fill="url(#glow-pixel)" />
+      <!-- Bot portrait: rounded CRT pixel-spark frontend bot -->
+      <g transform="translate(560, 146)">
+        <!-- Floating 3-pixel crown -->
+        <rect x="-15" y="-39" width="7" height="7" rx="1.5" fill="#5affb8" fill-opacity="0.65" />
+        <rect x="-3.5" y="-42" width="7" height="7" rx="1.5" fill="#5affb8" />
+        <rect x="8" y="-39" width="7" height="7" rx="1.5" fill="#5affb8" fill-opacity="0.65" />
+        <!-- Shoulders -->
+        <path d="M-26 46 C-26 30 -16 26 0 26 C16 26 26 30 26 46 Z" fill="#1e0b38" stroke="#5affb8" stroke-opacity="0.65" stroke-width="1.4" />
+        <circle cx="-8" cy="36" r="2.2" fill="#5affb8" />
+        <circle cx="0" cy="36" r="2.2" fill="#00dfd8" />
+        <circle cx="8" cy="36" r="2.2" fill="#a855f7" />
+        <!-- Neck -->
+        <rect x="-6" y="21" width="12" height="6" rx="2" fill="#2a124e" />
+        <!-- Rounded CRT head -->
+        <rect x="-29" y="-26" width="58" height="48" rx="14" fill="#1c0b36" stroke="#5affb8" stroke-width="1.8" />
+        <!-- Wide glass screen -->
+        <rect x="-22" y="-17" width="44" height="29" rx="9" fill="#080311" stroke="#5affb8" stroke-opacity="0.5" stroke-width="1" />
+        <!-- Four-point spark eyes -->
+        <path d="M-10 -9 L-8.2 -4.8 L-4 -3 L-8.2 -1.2 L-10 3 L-11.8 -1.2 L-16 -3 L-11.8 -4.8 Z" fill="#5affb8" />
+        <path d="M10 -9 L11.8 -4.8 L16 -3 L11.8 -1.2 L10 3 L8.2 -1.2 L4 -3 L8.2 -4.8 Z" fill="#5affb8" />
+        <!-- Small pixel smile -->
+        <path d="M-5 6 Q0 10 5 6" fill="none" stroke="#5affb8" stroke-width="1.5" stroke-linecap="round" />
+      </g>
+      <text x="560" y="220" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.8">PIXEL (FE)</text>
+      <text x="560" y="237" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5">Frontend Build</text>
+      <rect x="512" y="250" width="96" height="20" rx="10" fill="#5affb8" fill-opacity="0.14" stroke="#5affb8" stroke-opacity="0.45" stroke-width="1" />
+      <text x="560" y="263.5" text-anchor="middle" fill="#5affb8" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">HELIUM MED</text>
+      <circle cx="536" cy="291" r="3" fill="#5affb8" />
+      <text x="544" y="294.5" fill="#94a3b8" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9">#5affb8</text>
+    </g>
+
+    <!-- 5. SENTINEL (#c084fc) -->
+    <g>
+      <rect x="643" y="62" width="144" height="246" rx="10" fill="#140827" stroke="#c084fc" stroke-opacity="0.40" stroke-width="1" />
+      <rect x="653" y="63" width="124" height="3" rx="1.5" fill="#c084fc" />
+      <circle cx="715" cy="144" r="52" fill="url(#glow-sentinel)" />
+      <!-- Bot portrait: shielded cyclops auditor -->
+      <g transform="translate(715, 146)">
+        <!-- Central security fin -->
+        <path d="M-4 -25 L0 -41 L4 -25 Z" fill="#c084fc" />
+        <!-- Shoulders + shield badge -->
+        <path d="M-29 46 L-25 27 L0 24 L25 27 L29 46 Z" fill="#1e0b38" stroke="#c084fc" stroke-opacity="0.65" stroke-width="1.4" />
+        <path d="M-6 31 L6 31 L6 38 L0 42 L-6 38 Z" fill="none" stroke="#c084fc" stroke-width="1.4" />
+        <!-- Shielded head -->
+        <path d="M-22 -25 L22 -25 L28 -12 L25 14 L0 24 L-25 14 L-28 -12 Z" fill="#1c0b36" stroke="#c084fc" stroke-width="1.8" />
+        <!-- Continuous cyclops scanner band -->
+        <rect x="-23" y="-11" width="46" height="16" rx="8" fill="#080311" stroke="#c084fc" stroke-opacity="0.55" stroke-width="1.1" />
+        <line x1="-18" y1="-3" x2="18" y2="-3" stroke="#c084fc" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" />
+        <circle cx="0" cy="-3" r="5.5" fill="#c084fc" />
+        <circle cx="0" cy="-3" r="2.2" fill="#080311" />
+        <!-- Chin lock line -->
+        <line x1="-7" y1="12" x2="7" y2="12" stroke="#c084fc" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" />
+      </g>
+      <text x="715" y="220" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.8">SENTINEL</text>
+      <text x="715" y="237" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5">Audit / Bro Diff</text>
+      <rect x="667" y="250" width="96" height="20" rx="10" fill="#c084fc" fill-opacity="0.15" stroke="#c084fc" stroke-opacity="0.48" stroke-width="1" />
+      <text x="715" y="263.5" text-anchor="middle" fill="#c084fc" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">NEON MED/HI</text>
+      <circle cx="691" cy="291" r="3" fill="#c084fc" />
+      <text x="699" y="294.5" fill="#94a3b8" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9">#c084fc</text>
+    </g>
+
+    <!-- 6. PITSTOP (#00a877) -->
+    <g>
+      <rect x="798" y="62" width="144" height="246" rx="10" fill="#140827" stroke="#00a877" stroke-opacity="0.48" stroke-width="1" />
+      <rect x="808" y="63" width="124" height="3" rx="1.5" fill="#00a877" />
+      <circle cx="870" cy="144" r="52" fill="url(#glow-pitstop)" />
+      <!-- Bot portrait: F1 aero shipper helmet -->
+      <g transform="translate(870, 146)">
+        <!-- Checkered aero crest -->
+        <rect x="-10" y="-35" width="5" height="5" fill="#00dfd8" />
+        <rect x="-5" y="-35" width="5" height="5" fill="#1c0b36" stroke="#00a877" stroke-width="0.6" />
+        <rect x="0" y="-35" width="5" height="5" fill="#00dfd8" />
+        <rect x="5" y="-35" width="5" height="5" fill="#1c0b36" stroke="#00a877" stroke-width="0.6" />
+        <!-- Racing suit shoulders -->
+        <path d="M-29 46 C-28 31 -17 26 0 26 C17 26 28 31 29 46 Z" fill="#1e0b38" stroke="#00a877" stroke-opacity="0.75" stroke-width="1.5" />
+        <path d="M-18 35 L18 35" stroke="#00dfd8" stroke-opacity="0.8" stroke-width="2" />
+        <path d="M-14 40 L14 40" stroke="#00a877" stroke-width="2" />
+        <!-- Aero F1 helmet -->
+        <path d="M-25 -10 C-25 -26 -14 -29 0 -29 C14 -29 25 -26 25 -10 L27 12 C27 20 16 23 0 23 C-16 23 -27 20 -27 12 Z" fill="#1c0b36" stroke="#00a877" stroke-width="1.9" />
+        <!-- Swept racing visor -->
+        <path d="M-22 -10 L22 -10 L19 7 L-19 7 Z" fill="#080311" stroke="#00dfd8" stroke-opacity="0.55" stroke-width="1.1" />
+        <!-- Speed chevron eyes -->
+        <polygon points="-14,-6 -6,-2 -14,2" fill="#00dfd8" />
+        <polygon points="14,-6 6,-2 14,2" fill="#00dfd8" />
+        <!-- Chin vent -->
+        <rect x="-8" y="13" width="16" height="4" rx="2" fill="#00a877" fill-opacity="0.8" />
+      </g>
+      <text x="870" y="220" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.8">PITSTOP</text>
+      <text x="870" y="237" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5">Sign / PR / CI</text>
+      <rect x="822" y="250" width="96" height="20" rx="10" fill="#00a877" fill-opacity="0.18" stroke="#00a877" stroke-opacity="0.55" stroke-width="1" />
+      <text x="870" y="263.5" text-anchor="middle" fill="#38efad" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">HELIUM MED</text>
+      <circle cx="846" cy="291" r="3" fill="#00a877" />
+      <text x="854" y="294.5" fill="#94a3b8" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9">#00a877</text>
+    </g>
+
+    <!-- 7. ARCHIVIST (#7e3cc9) -->
+    <g>
+      <rect x="953" y="62" width="144" height="246" rx="10" fill="#140827" stroke="#7e3cc9" stroke-opacity="0.48" stroke-width="1" />
+      <rect x="963" y="63" width="124" height="3" rx="1.5" fill="#7e3cc9" />
+      <circle cx="1025" cy="144" r="52" fill="url(#glow-archivist)" />
+      <!-- Bot portrait: owl-optic memory halo historian -->
+      <g transform="translate(1025, 146)">
+        <!-- Floating memory halo ring -->
+        <ellipse cx="0" cy="-35" rx="20" ry="5.5" fill="none" stroke="#c084fc" stroke-width="1.6" />
+        <circle cx="16" cy="-33" r="2.2" fill="#00dfd8" />
+        <!-- Scholar shoulders -->
+        <path d="M-27 46 C-27 31 -16 26 0 26 C16 26 27 31 27 46 Z" fill="#1e0b38" stroke="#7e3cc9" stroke-opacity="0.75" stroke-width="1.5" />
+        <!-- Ledger lines on chest -->
+        <line x1="-10" y1="33" x2="10" y2="33" stroke="#c084fc" stroke-opacity="0.8" stroke-width="1.4" stroke-linecap="round" />
+        <line x1="-7" y1="38" x2="7" y2="38" stroke="#7e3cc9" stroke-width="1.4" stroke-linecap="round" />
+        <!-- Rounded optic head -->
+        <rect x="-27" y="-24" width="54" height="46" rx="16" fill="#1c0b36" stroke="#7e3cc9" stroke-width="1.9" />
+        <!-- Visor recess -->
+        <rect x="-21" y="-12" width="42" height="22" rx="11" fill="#080311" stroke="#c084fc" stroke-opacity="0.45" stroke-width="1" />
+        <!-- Dual concentric owl-optic lenses -->
+        <circle cx="-10" cy="-1" r="7.5" fill="none" stroke="#c084fc" stroke-width="1.6" />
+        <circle cx="-10" cy="-1" r="3.2" fill="#7e3cc9" stroke="#00dfd8" stroke-width="1" />
+        <circle cx="10" cy="-1" r="7.5" fill="none" stroke="#c084fc" stroke-width="1.6" />
+        <circle cx="10" cy="-1" r="3.2" fill="#7e3cc9" stroke="#00dfd8" stroke-width="1" />
+        <!-- Bridge -->
+        <line x1="-2.5" y1="-1" x2="2.5" y2="-1" stroke="#c084fc" stroke-width="1.4" />
+      </g>
+      <text x="1025" y="220" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.8">ARCHIVIST</text>
+      <text x="1025" y="237" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5">Memory / Learn</text>
+      <rect x="977" y="250" width="96" height="20" rx="10" fill="#7e3cc9" fill-opacity="0.22" stroke="#c084fc" stroke-opacity="0.48" stroke-width="1" />
+      <text x="1025" y="263.5" text-anchor="middle" fill="#c084fc" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">NEON MED/HI</text>
+      <circle cx="1001" cy="291" r="3" fill="#7e3cc9" />
+      <text x="1009" y="294.5" fill="#94a3b8" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9">#7e3cc9</text>
+    </g>
+
+    <!-- Outer hairline border -->
+    <rect x="0.5" y="0.5" width="1119" height="329" rx="13.5" fill="none" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1" />
+  </g>
+</svg>
