@@ -112,11 +112,11 @@ anth accept --project "../my-project" --approve
 | `verify` | Runs required project checks deterministically without invoking a model |
 | `run` / `resume` | Executes or resumes an approved task queue within saved limits (supports `--trace [off\|on-failure\|always]`, default `on-failure`) |
 | `status` / `report` / `trace` | Reads canonical run state (`status --format json`), exports derived JSON/Markdown/CSV reports (`report`), or displays a readable local trace (`trace [--last]`) |
-| `accept` | Records separate human acceptance after checks pass |
+| `accept` / `archive` | Records separate human acceptance after checks pass (`accept --approve`), or safely retires a stale/finished run to `run-<id>.json` (`archive --approve`) |
 
 ## Current status and honest limits
 
-- **Validated on Windows & Linux CI:** 122 native Bun tests across 12 files (plus observed-artifacts check) running on both `windows-latest` and `ubuntu-latest`, covering installer safety, Git HEAD/index drift detection, persisted proof validation, verifier process recovery, bounded correction loops, redacted trace auditing/viewing, post-compaction recovery, deterministic ticket compilation, isolated worktree spawning/lifecycle cleanup (including `--link-deps` safe linking/unlinking), doc-drift hints, and metadata-only reporting. See [evaluation/README.md](evaluation/README.md) and [evaluation/summary.md](evaluation/summary.md).
+- **Validated on Windows & Linux CI:** 124 native Bun tests across 12 files (plus observed-artifacts check) running on both `windows-latest` and `ubuntu-latest`, covering installer safety, Git HEAD/index drift detection, persisted proof validation, verifier process recovery, bounded correction loops, redacted trace auditing/viewing, post-compaction recovery, deterministic ticket compilation, isolated worktree spawning/lifecycle cleanup (including `--link-deps` safe linking/unlinking), large-repo preflight warnings (`> 10,000` files), stale run archiving, doc-drift hints, and metadata-only reporting. See [evaluation/README.md](evaluation/README.md) and [evaluation/summary.md](evaluation/summary.md).
 - **No free lunch on tiny tasks:** In three paired comparisons on small tasks, both direct AGY and Anth-managed AGY passed on the first attempt, and direct AGY was faster in all three. Use the controller for scope guardrails, verification proof, and recovery — not trivial one-line edits.
 - **Scope boundaries:**
   - Serial execution per worktree (use `anth spawn` to isolate parallel queues onto separate linked Git worktrees and branches).
