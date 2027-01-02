@@ -174,7 +174,7 @@ describe('anth spawn worktree wrapper', () => {
 
   test('--link-deps previews, requires source node_modules, links deps, and rejects other commands', () => {
     const { root, runGit } = createFixtureProject();
-    writeFileSync(join(root, '.gitignore'), 'node_modules/\n');
+    writeFileSync(join(root, '.gitignore'), 'node_modules\n');
     runGit('add', '.gitignore');
     runGit('commit', '-m', 'ignore node_modules');
 

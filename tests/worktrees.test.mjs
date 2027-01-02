@@ -247,7 +247,7 @@ describe('anth worktrees and clean lifecycle', () => {
 
   test('cleanWorktree unlinks owned node_modules link without touching main deps and skips unrelated links', () => {
     const { container, root, runGit } = createFixtureProject();
-    writeFileSync(join(root, '.gitignore'), 'node_modules/\n');
+    writeFileSync(join(root, '.gitignore'), 'node_modules\n');
     runGit('add', '.gitignore');
     runGit('commit', '--no-verify', '-m', 'ignore node_modules');
 
