@@ -13,7 +13,7 @@ Use `bun anth.mjs` from the checkout, or the quoted absolute entry-point path fr
 | `install`, `update`, `uninstall` | `--dry-run`, `--destination DIR`; owned hashes, conflicts, backups; no settings-file replacement |
 | `repair` | Same preview/destination options plus `--clear-stale-lock`; installer rollback only |
 | `policy` | Read existing local policy; changes use `--allow-elevated` or `--disallow-elevated`, `--execution supervised\|unsandboxed`, `--dry-run`, `--destination DIR` |
-| `init` | `--project DIR`, `--dry-run`, `--approve-checks`; resolves enclosing Git root, preserves configuration/instructions |
+| `init` | `--project DIR`, `--dry-run`, `--approve-checks`; resolves enclosing Git root, preserves configuration/instructions, warns if repository exceeds `10,000` files |
 | `plan` | `--project DIR --tickets FILE_OR_DIR`; optional `--paths`, `--checks`, `--dry-run`, `--out FILE --approve [--overwrite]`; deterministically compiles Markdown tickets into a schema-valid v1 `tasks.json` |
 | `spawn` | `--project DIR --branch fix\|feature/name`; optional `--worktree DIR`, `--base REF`, `--tasks FILE`, `--link-deps` (links top-level `node_modules` via junction/symlink; safely unlinked by `clean` if still owned), `--run`, `--trace [off\|on-failure\|always]` (with `--run`), `--dry-run`, `--approve`; creates an isolated linked Git worktree outside the main checkout |
 | `worktrees` | `--project DIR`; read-only JSON listing of main and linked Git worktrees with branch, dirty state, and Anth run status (no locks acquired) |
@@ -24,6 +24,7 @@ Use `bun anth.mjs` from the checkout, or the quoted absolute entry-point path fr
 | `status`, `report` | `--project DIR`; read-only status (optional `--format json` on `status`); `report --format json\|markdown\|csv` gives projected events/metrics; default report retains status JSON |
 | `trace` | `--project DIR`; optional `--run-id UUID`, `--file NAME`, `--last`, `--format text\|json`; read-only viewer for redacted local traces under `<git-dir>/anth/traces/` (no locks) |
 | `accept` | `--project DIR --approve`; explicit owner acceptance only after current verified proof |
+| `archive` | `--project DIR [--dry-run] [--clear-stale-lock] --approve`; safely moves a stale or finished `run.json` to `run-<id>.json` so history is preserved and `status` resets to `no_run` (refuses active/owned processes) |
 
 Budgets: `--max-tasks` (3), `--max-attempts` (3 including first attempt), `--max-invocations` (9), `--attempt-timeout-ms` (300000), `--total-timeout-ms` (1800000 including downtime). Optional `--max-observed-tokens N` gates another invocation from returned valid totals; it is not a billing cap and an active call may overshoot. No run dry-run, interactive task wizard, automatic skill installer or cancel command is implemented. Use Ctrl+C for current owned work. Project commands other than init expect the actual root when invoked from elsewhere.
 
