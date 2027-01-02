@@ -6,7 +6,7 @@ import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { acquireLock, atomicJson, hash, hashFile, plainPath, processAlive, readJson } from '../lib/local.mjs';
 import { configName, countWorkingTreeFiles, git, initialize, isValidBranchName, LARGE_REPO_WARN_THRESHOLD, largeRepoWarning, loadProject, stateDirectory, verify, workingTree } from '../lib/project.mjs';
-import { acceptRun, formatFeedback, projectStatus, runManaged } from '../lib/run.mjs';
+import { acceptRun, archiveRun, formatFeedback, projectStatus, runManaged } from '../lib/run.mjs';
 import { decodeAgentResult, decodeAgentStream, filterAgentEvents } from '../lib/agy.mjs';
 import { runProcess } from '../lib/process.mjs';
 import { readinessHook } from '../lib/agy-hook.mjs';
@@ -702,4 +702,30 @@ test('large-repo preflight helper warns without blocking initialize or runManage
   }
   expect(report.status).toBe('needs_review');
   expect(errors.some(line => line.includes('Large repository detected'))).toBe(true);
+});
+
+test('archiveRun previews, requires --approve, archives stale run safely, and handles no_run', async () => {
+  expect(archiveRun(fixture.project).status).toBe('no_run');
+
+  atomicJson(fixture.queue, { version: 1, tasks: [fixture.tasks[0]] });
+  const run = await runManaged(options(), async () => {
+    fixed('a');
+    return { status: 'responded' };
+  });
+  expect(run.status).toBe('needs_review');
+
+  const preview = archiveRun(fixture.project, { dryRun: true });
+  expect(preview.action).toBe('preview');
+  expect(preview.runId).toBe(run.runId);
+  expect(existsSync(preview.source)).toBe(true);
+  expect(existsSync(preview.archivePath)).toBe(false);
+
+  expect(() => archiveRun(fixture.project)).toThrow(/--approve/);
+
+  const archived = archiveRun(fixture.project, { approve: true });
+  expect(archived.archived).toBe(true);
+  expect(archived.runId).toBe(run.runId);
+  expect(existsSync(preview.source)).toBe(false);
+  expect(existsSync(archived.archivePath)).toBe(true);
+  expect(projectStatus(fixture.project).status).toBe('no_run');
 });

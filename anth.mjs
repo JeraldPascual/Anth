@@ -358,7 +358,7 @@ function main() {
   if (command === 'version') { console.log('Anth 0.1.0-local'); return; }
   if (command === 'help') {
     console.log('Installer: bun anth.mjs <doctor|install|update|uninstall|repair> [--dry-run] [--destination <directory>]');
-    console.log('Projects:  bun anth.mjs <init|plan|spawn|worktrees|clean|verify|run|resume|status|report|trace|accept> [--project <directory>]');
+    console.log('Projects:  bun anth.mjs <init|plan|spawn|worktrees|clean|verify|run|resume|status|report|trace|accept|archive> [--project <directory>]');
     console.log('Report: --format json|markdown|csv (metadata events and metrics; default report preserves the status JSON)');
     console.log('Trace: --run-id <uuid> [--file <name> | --last] [--format text|json] (read-only trace viewer)');
     console.log('Version: bun anth.mjs --version');
@@ -403,7 +403,7 @@ function main() {
 try {
   if (process.argv[2] === 'policy') {
     (await import('./lib/policy.mjs')).policyCommand(process.argv.slice(3));
-  } else if (['init', 'plan', 'spawn', 'worktrees', 'clean', 'verify', 'run', 'resume', 'status', 'report', 'trace', 'accept'].includes(process.argv[2])) {
+  } else if (['init', 'plan', 'spawn', 'worktrees', 'clean', 'verify', 'run', 'resume', 'status', 'report', 'trace', 'accept', 'archive'].includes(process.argv[2])) {
     await (await import('./lib/commands.mjs')).projectCommand(process.argv.slice(2));
   } else main();
 } catch (error) {
