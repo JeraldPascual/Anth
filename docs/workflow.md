@@ -44,7 +44,7 @@ Use `implement` for agreed implementation work when available. Its observed comp
 
 Run checks relevant to the change. Obtain commands from the project instead of assuming a framework. Use browser checks when the changed behavior needs UI validation. Keep tests and CI proportionate to the project and risk.
 
-Use `deslop` for unnecessary generated code and `ponytail-review` for a focused review when those skills are available. Inspect the final diff for accidental files and unrelated changes. Rerun affected checks after cleanup changes behavior. Report passes, failures, and checks that did not run.
+Use `ponytail-review`, `vibe-security`, and `unslop` for pre-PR bloat cleanup, security checks, and prose/UI anti-slop when those skills are available. Inspect the final diff for accidental files and unrelated changes. Rerun affected checks after cleanup changes behavior. Report passes, failures, and checks that did not run.
 
 ## 5. Commit with the project's signing policy
 

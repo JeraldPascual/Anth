@@ -68,7 +68,12 @@ describe('anth crew charters, visual assets, and read-only CLI', () => {
     const preferences = readFileSync(join(repoRoot, 'shared', 'preferences.md'), 'utf8');
     expect(preferences).toContain('no em dashes');
     expect(preferences).toContain('UI anti-slop');
+    expect(preferences).not.toContain('`deslop`');
     expect(preferences).not.toMatch(/[—–]/);
+
+    const startupSkill = readFileSync(join(repoRoot, 'shared', 'skills', 'anth', 'SKILL.md'), 'utf8');
+    expect(startupSkill).toContain('Anth Crew');
+    expect(startupSkill).toContain('crew --format json');
 
     const pixelCharter = readFileSync(join(repoRoot, 'shared', 'crew', 'pixel.md'), 'utf8');
     expect(pixelCharter).toContain('Refuse generic AI design slop');

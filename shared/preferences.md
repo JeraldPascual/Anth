@@ -39,7 +39,7 @@ Use these when relevant and available in the current agent:
 - `ponytail` for small practical changes, `typescript-best-practices` for TypeScript, and `diagnosing-bugs` for debugging.
 - `implement` for agreed work, `backend-rules` / `frontend-rules` for domain boundaries, and `swarm` for independent tasks when compatible delegation tools exist.
 - `better-accessibility`, `better-layout`, `better-typography`, `better-ui`, and `impeccable` for interface work.
-- `ponytail-review`, `vibe-security`, `unslop`, and `deslop` for pre-PR cleanup and security checks; `pr` for PR descriptions.
+- `ponytail-review`, `vibe-security`, and `unslop` for pre-PR bloat cleanup, security checks, and prose/UI anti-slop; `pr` for PR descriptions.
 - `reflect`, `correct`, and `recall` for turning recurring mistakes into structural checks first and concise rules last.
 
 When asked to initialize Anth, use the available `anth` startup skill or read the checkout references below. Read Anth's README, understand the active project, learn the workflow, then check relevant skill readiness. Check the active catalog before claiming a skill is installed. Use recorded sources and companion requirements to help restore missing skills when setup is requested. A name or link does not install a skill. Plain startup ends with a readiness summary; implementation and installation need authorization in the user's request. Continue already authorized work without asking for that authorization again.
