@@ -262,4 +262,42 @@ describe('anth plan compiler', () => {
     expect(help.stdout).toContain('--tickets');
     expect(help.stdout).toContain('--approve');
   });
+
+  test('parses optional Role (with aliases) and Model metadata and rejects invalid values', () => {
+    const root = createFixtureProject();
+    const dir = join(root, 'roles');
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, '01-api.md'), [
+      '# 01: Backend task',
+      '**Role:** Forge',
+      '**Model:** gemini-helium-medium',
+      '**Paths:** src/alpha.mjs',
+      '- [ ] API boundary holds',
+    ].join('\n'));
+    writeFileSync(join(dir, '02-ui.md'), [
+      '# 02: Frontend task',
+      '## Role',
+      '- pixel',
+      '## Model',
+      'gemini-neon-medium',
+      '## Paths',
+      '- src/beta.mjs',
+      '## Acceptance criteria',
+      '- UI matches tokens',
+    ].join('\n'));
+
+    const { queue } = compilePlan({ projectDir: root, ticketsPath: dir });
+    expect(queue.tasks[0].role).toBe('backend');
+    expect(queue.tasks[0].model).toBe('gemini-helium-medium');
+    expect(queue.tasks[1].role).toBe('frontend');
+    expect(queue.tasks[1].model).toBe('gemini-neon-medium');
+
+    const badRole = join(root, 'bad-role.md');
+    writeFileSync(badRole, '# 01: Bad role\n**Role:** wizard\n**Paths:** src/alpha.mjs\n- [ ] Fails\n');
+    expect(() => compilePlan({ projectDir: root, ticketsPath: badRole })).toThrow(/invalid role/i);
+
+    const badModel = join(root, 'bad-model.md');
+    writeFileSync(badModel, '# 01: Bad model\n**Model:** bad model with spaces\n**Paths:** src/alpha.mjs\n- [ ] Fails\n');
+    expect(() => compilePlan({ projectDir: root, ticketsPath: badModel })).toThrow(/invalid model/i);
+  });
 });

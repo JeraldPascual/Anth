@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { acquireLock, atomicJson, hash, hashFile, plainPath, processAlive, readJson } from '../lib/local.mjs';
 import { configName, countWorkingTreeFiles, git, initialize, isValidBranchName, LARGE_REPO_WARN_THRESHOLD, largeRepoWarning, loadProject, stateDirectory, verify, workingTree } from '../lib/project.mjs';
 import { acceptRun, archiveRun, formatFeedback, projectStatus, runManaged } from '../lib/run.mjs';
+import { readTrace } from '../lib/traces.mjs';
 import { decodeAgentResult, decodeAgentStream, filterAgentEvents } from '../lib/agy.mjs';
 import { runProcess } from '../lib/process.mjs';
 import { readinessHook } from '../lib/agy-hook.mjs';
@@ -728,4 +729,61 @@ test('archiveRun previews, requires --approve, archives stale run safely, and ha
   expect(existsSync(preview.source)).toBe(false);
   expect(existsSync(archived.archivePath)).toBe(true);
   expect(projectStatus(fixture.project).status).toBe('no_run');
+});
+
+test('runManaged routes backend and frontend role prompts, respects model precedence, and records role in traces', async () => {
+  const [a, b] = fixture.tasks;
+  atomicJson(fixture.queue, {
+    version: 1,
+    tasks: [
+      { ...a, role: 'backend', model: 'task-model-be' },
+      { ...b, role: 'frontend', model: 'task-model-fe' },
+    ],
+  });
+
+  const seen = [];
+  const report = await runManaged(options({ branch: 'feature/role-routing', trace: 'always' }), async ({ prompt, model }) => {
+    const id = /Task ([ab]):/.exec(prompt)[1];
+    seen.push({ id, prompt, model });
+    fixed(id);
+    return { status: 'responded', usage: { total_tokens: 10 } };
+  });
+
+  expect(report.status).toBe('needs_review');
+  expect(seen).toHaveLength(2);
+  expect(seen[0].model).toBe('task-model-be');
+  expect(seen[0].prompt).toContain('Role: Forge (Backend Builder)');
+  expect(seen[0].prompt).toContain('vibe-security');
+  expect(seen[1].model).toBe('task-model-fe');
+  expect(seen[1].prompt).toContain('Role: Pixel (Frontend Builder)');
+  expect(seen[1].prompt).toContain('AI UI slop');
+
+  expect(report.tasks[0].role).toBe('backend');
+  expect(report.tasks[0].model).toBe('task-model-be');
+  expect(report.tasks[1].role).toBe('frontend');
+  expect(report.tasks[1].model).toBe('task-model-fe');
+
+  const firstTrace = readTrace({ projectDir: fixture.project, file: '001-a-a1.json' });
+  expect(firstTrace.found).toBe(true);
+  expect(firstTrace.trace.role).toBe('backend');
+  expect(firstTrace.trace.model).toBe('task-model-be');
+
+  // Explicit CLI --model overrides per-task model
+  const seenOverride = [];
+  atomicJson(fixture.queue, { version: 1, tasks: [{ ...a, role: 'backend', model: 'task-model-be' }] });
+  const overrideReport = await runManaged(
+    options({ branch: 'feature/role-routing', allowDirty: true, model: 'cli-override-model' }),
+    async ({ model }) => {
+      seenOverride.push(model);
+      writeFileSync(join(fixture.project, 'a.cjs'), 'exports.value = 1;\n// override touch\n');
+      return { status: 'responded' };
+    },
+  );
+  expect(overrideReport.status).toBe('needs_review');
+  expect(seenOverride).toEqual(['cli-override-model']);
+
+  // Invalid task role is rejected before running
+  atomicJson(fixture.queue, { version: 1, tasks: [{ ...a, role: 'invalid-role' }] });
+  await expect(runManaged(options({ branch: 'feature/role-routing', allowDirty: true }), async () => ({ status: 'responded' })))
+    .rejects.toThrow(/invalid task role/i);
 });
