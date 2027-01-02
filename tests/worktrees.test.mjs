@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test';
-import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -243,5 +243,37 @@ describe('anth worktrees and clean lifecycle', () => {
     expect(removed.removed).toBe(true);
     expect(removed.branchPreserved).toBe(true);
     expect(existsSync(wtPath)).toBe(false);
+  });
+
+  test('cleanWorktree unlinks owned node_modules link without touching main deps and skips unrelated links', () => {
+    const { container, root, runGit } = createFixtureProject();
+    writeFileSync(join(root, '.gitignore'), 'node_modules\n');
+    runGit('add', '.gitignore');
+    runGit('commit', '--no-verify', '-m', 'ignore node_modules');
+
+    const mainDeps = join(root, 'node_modules');
+    mkdirSync(join(mainDeps, 'marker'), { recursive: true });
+    writeFileSync(join(mainDeps, 'marker', 'keep.txt'), 'keep-me\n');
+
+    const spawned = spawnWorktree({ projectDir: root, branch: 'feature/clean-deps', linkDeps: true, approve: true });
+    expect(existsSync(spawned.worktree)).toBe(true);
+
+    const removed = cleanWorktree({ projectDir: root, branch: 'feature/clean-deps', approve: true });
+    expect(removed.removed).toBe(true);
+    expect(removed.unlinkedDeps?.unlinked).toBe(true);
+    expect(existsSync(spawned.worktree)).toBe(false);
+    // Main checkout node_modules and its contents must remain untouched
+    expect(readFileSync(join(mainDeps, 'marker', 'keep.txt'), 'utf8')).toBe('keep-me\n');
+
+    // External symlink target must NOT be unlinked by cleanWorktree
+    const externalDeps = join(container, 'external-deps');
+    mkdirSync(externalDeps, { recursive: true });
+    writeFileSync(join(externalDeps, 'ext.txt'), 'external\n');
+    const extWt = spawnWorktree({ projectDir: root, branch: 'feature/ext-link', approve: true });
+    symlinkSync(externalDeps, join(extWt.worktree, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
+    const extRemoved = cleanWorktree({ projectDir: root, branch: 'feature/ext-link', approve: true, force: true });
+    expect(extRemoved.removed).toBe(true);
+    expect(extRemoved.unlinkedDeps).toEqual({ unlinked: false, reason: 'external_target' });
+    expect(readFileSync(join(externalDeps, 'ext.txt'), 'utf8')).toBe('external\n');
   });
 });

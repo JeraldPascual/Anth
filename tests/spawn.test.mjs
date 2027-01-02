@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -167,7 +167,42 @@ describe('anth spawn worktree wrapper', () => {
     expect(help.status).toBe(0);
     expect(help.stdout).toContain('bun anth.mjs spawn');
     expect(help.stdout).toContain('--worktree');
+    expect(help.stdout).toContain('--link-deps');
     expect(help.stdout).toContain('--trace');
     expect(help.stdout).toContain('--approve');
+  });
+
+  test('--link-deps previews, requires source node_modules, links deps, and rejects other commands', () => {
+    const { root, runGit } = createFixtureProject();
+    writeFileSync(join(root, '.gitignore'), 'node_modules\n');
+    runGit('add', '.gitignore');
+    runGit('commit', '-m', 'ignore node_modules');
+
+    // Fails cleanly when source node_modules does not exist
+    expect(() => planSpawn({ projectDir: root, branch: 'feature/no-deps', linkDeps: true }))
+      .toThrow(/node_modules/i);
+
+    const badFlag = runCli('status', '--project', root, '--link-deps');
+    expect(badFlag.status).toBe(1);
+    expect(badFlag.stderr).toContain('--link-deps');
+
+    // Add fake node_modules with a marker file
+    const depsDir = join(root, 'node_modules');
+    mkdirSync(join(depsDir, 'example-pkg'), { recursive: true });
+    writeFileSync(join(depsDir, 'example-pkg', 'index.js'), 'export const ok = true;\n');
+
+    const preview = runCli('spawn', '--project', root, '--branch', 'feature/with-deps', '--link-deps', '--dry-run');
+    expect(preview.status).toBe(0);
+    const body = JSON.parse(preview.stdout);
+    expect(body.linkDeps.enabled).toBe(true);
+    expect(body.linkDeps.source).toBe(realpathSync.native(depsDir));
+    expect(body.linkDeps.type).toBe(process.platform === 'win32' ? 'junction' : 'dir');
+    expect(existsSync(body.worktree)).toBe(false);
+
+    const created = spawnWorktree({ projectDir: root, branch: 'feature/with-deps', linkDeps: true, approve: true });
+    expect(created.linkedDeps?.enabled).toBe(true);
+    const linkedPath = join(created.worktree, 'node_modules');
+    expect(lstatSync(linkedPath).isSymbolicLink()).toBe(true);
+    expect(readFileSync(join(linkedPath, 'example-pkg', 'index.js'), 'utf8')).toBe('export const ok = true;\n');
   });
 });
