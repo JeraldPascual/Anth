@@ -12,25 +12,31 @@ A lightweight, dependency-free Windows harness for AI coding agents. Anth pairs 
 
 ```mermaid
 flowchart TD
-    Idea["Goal & tickets (grill-me → to-spec → to-tickets)"] --> Plan["anth plan --tickets (validate paths & deps)"]
-    Plan --> Worktree["anth spawn (optional isolated worktree)"]
-    Worktree --> Run["anth run --approve --trace (bounded loop)"]
-    Prefs["Preferences, /anth skill & post-compact hook"] -.-> Run
-    Run --> Checks{"Scope, Git & real checks"}
+    Planner["Planner: clarify & spec (grill-me, to-spec)"] --> Designer["Designer: arena & tickets (to-tickets, anth plan)"]
+    Designer --> Spawn["anth spawn --link-deps (optional isolated worktree)"]
+    Spawn --> Run["Anth controller: anth run --approve"]
+    Run -->|"role: backend"| Forge["Forge (BE): backend & security boundaries"]
+    Run -->|"role: frontend"| Pixel["Pixel (FE): UI tokens, a11y & anti-slop"]
+    Forge --> Checks{"Scope, Git & real project checks"}
+    Pixel --> Checks
     Checks -->|"fail within budget (trace saved)"| Run
-    Checks -->|"limit or drift (trace saved)"| Blocked["Blocked for inspection"]
-    Checks -->|pass| Review["needs_review (report + docsHint)"]
-    Review --> Accept["Human review & anth accept --approve"]
+    Checks -->|"limit or drift (trace saved)"| Blocked["Blocked for inspection (anth trace)"]
+    Checks -->|pass| Sentinel["Sentinel: audit & plain diff (ponytail-review, vibe-security, unslop)"]
+    Sentinel --> Accept["Human approval & anth accept --approve"]
+    Accept --> Pitstop["Pitstop: signed commit, PR, CI, anth clean & docsHint"]
+    Blocked -.-> Archivist["Archivist: post-compact recovery & anth reflect"]
+    Pitstop -.-> Archivist
+    Archivist -.->|"structural checks & rules"| Run
 ```
 
 ## Typical workflow
 
-1. **Clarify the goal** — give your goals in chat, or run `grill-me` to settle open design choices.
-2. **Spec and decompose** — turn the agreed behavior into a spec and measurable tickets (`to-spec` → `to-tickets`).
-3. **Compile and approve** — the agent runs `anth plan --tickets <path> --dry-run`, shows you the preview, and writes `tasks.json` once you approve (`--out ... --approve`).
-4. **Launch (isolated if needed)** — for parallel work or a dirty main checkout, use `anth spawn --branch feature/<name> --run --approve`; otherwise `anth run --approve`. Traces save automatically on failure (or always with `--trace`).
-5. **Long-session safety** — after `/compact` or auto-compaction, the global `/anth` rule (or optional `PreInvocation` hook) re-grounds the agent with `AGENTS.md`, `HANDOFF.md`, `.anth-project.json`, and `anth status --format json`.
-6. **Review and accept** — Anth stops at `needs_review` with test proof, `anth report` trace metadata, and a read-only `docsHint` if source changed without doc updates. Review the diff and run `anth accept --approve`.
+1. **Planner clarifies and specs:** give your bullet points in chat; Planner asks frontier questions (`grill-me`) if anything is vague, then turns settled decisions into a spec (`to-spec`).
+2. **Designer compares and slices:** Designer explores tradeoffs (`arena` when needed), writes numbered local tickets tagged `backend` or `frontend` (`to-tickets`), and compiles a validated `tasks.json` (`anth plan --tickets <path> --dry-run` then `--out ... --approve`).
+3. **Forge (BE) and Pixel (FE) build inside Anth:** for parallel work or a dirty main checkout, launch `anth spawn --branch feature/<name> --link-deps --run --approve`; otherwise `anth run --approve`. Anth routes backend vs. frontend prompts, runs real checks outside the model, retries within limits, and saves failure traces automatically.
+4. **Sentinel audits and explains:** once Anth stops at `needs_review`, Sentinel reviews the diff for bloat (`ponytail-review`), security issues (`vibe-security`), and prose/UI slop (`unslop`), then explains before-and-after behavior plainly (`/bro`).
+5. **Pitstop ships and cleans up:** after you approve (`anth accept --approve`), Pitstop handles signed commits, PR descriptions (`pocock:pr`), CI checks, `anth clean`, and doc-sync reminders (`docsHint`).
+6. **Archivist keeps memory sharp:** after `/compact` or auto-compaction, Archivist re-grounds with `AGENTS.md`, `docs/HANDOFF.md`, `.anth-project.json`, and `anth status --format json`. After runs with failures, `anth reflect` mines saved traces to propose structural checks first and short `Rule | Enforced by` entries last.
 
 Tiny one-line edits skip the controller and stay in normal chat. You don't have to memorize the flags; approve the gates in plain English and the agent runs them for you.
 
