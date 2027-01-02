@@ -10,11 +10,12 @@ Use `bun anth.mjs` from the checkout, or the quoted absolute entry-point path fr
 | --- | --- |
 | `--help`, `--version` | Usage / `0.1.0-local` identity; no package install |
 | `doctor` | Optional `--destination DIR`; local diagnostics, private paths in terminal only |
+| `crew` | Optional `--role ID`, `--format text\|json`, `--no-color`, `--destination DIR`; read-only seven-character crew roster, Portfolio accent palette, default model tiers, charters, and live local skill availability |
 | `install`, `update`, `uninstall` | `--dry-run`, `--destination DIR`; owned hashes, conflicts, backups; no settings-file replacement |
 | `repair` | Same preview/destination options plus `--clear-stale-lock`; installer rollback only |
 | `policy` | Read existing local policy; changes use `--allow-elevated` or `--disallow-elevated`, `--execution supervised\|unsandboxed`, `--dry-run`, `--destination DIR` |
 | `init` | `--project DIR`, `--dry-run`, `--approve-checks`; resolves enclosing Git root, preserves configuration/instructions, warns if repository exceeds `10,000` files |
-| `plan` | `--project DIR --tickets FILE_OR_DIR`; optional `--paths`, `--checks`, `--dry-run`, `--out FILE --approve [--overwrite]`; deterministically compiles Markdown tickets into a schema-valid v1 `tasks.json` |
+| `plan` | `--project DIR --tickets FILE_OR_DIR`; optional `--paths`, `--checks`, `--dry-run`, `--out FILE --approve [--overwrite]`; deterministically compiles Markdown tickets (including optional `Role` and `Model` fields) into a schema-valid v1 `tasks.json` |
 | `spawn` | `--project DIR --branch fix\|feature/name`; optional `--worktree DIR`, `--base REF`, `--tasks FILE`, `--link-deps` (links top-level `node_modules` via junction/symlink; safely unlinked by `clean` if still owned), `--run`, `--trace [off\|on-failure\|always]` (with `--run`), `--dry-run`, `--approve`; creates an isolated linked Git worktree outside the main checkout |
 | `worktrees` | `--project DIR`; read-only JSON listing of main and linked Git worktrees with branch, dirty state, and Anth run status (no locks acquired) |
 | `clean` | `--project DIR (--worktree DIR \| --branch NAME)`; optional `--dry-run`, `--force`, `--approve`; safely unlinks an owned `node_modules` junction/symlink (leaving main dependencies and unrelated links untouched) and removes the linked worktree via `git worktree remove` while preserving Git branches; always refuses main checkout and active/unconfirmed Anth processes |
@@ -25,6 +26,7 @@ Use `bun anth.mjs` from the checkout, or the quoted absolute entry-point path fr
 | `trace` | `--project DIR`; optional `--run-id UUID`, `--file NAME`, `--last`, `--format text\|json`; read-only viewer for redacted local traces under `<git-dir>/anth/traces/` (no locks) |
 | `accept` | `--project DIR --approve`; explicit owner acceptance only after current verified proof |
 | `archive` | `--project DIR [--dry-run] [--clear-stale-lock] --approve`; safely moves a stale or finished `run.json` to `run-<id>.json` so history is preserved and `status` resets to `no_run` (refuses active/owned processes) |
+| `reflect` | `--project DIR [--limit N] [--format text\|json]`; strictly read-only trace analyzer that groups recurring failures into structural check candidates first vs. `Rule \| Enforced by` table candidates vs. one-offs, and reports post-compaction readiness |
 
 Budgets: `--max-tasks` (3), `--max-attempts` (3 including first attempt), `--max-invocations` (9), `--attempt-timeout-ms` (300000), `--total-timeout-ms` (1800000 including downtime). Optional `--max-observed-tokens N` gates another invocation from returned valid totals; it is not a billing cap and an active call may overshoot. No run dry-run, interactive task wizard, automatic skill installer or cancel command is implemented. Use Ctrl+C for current owned work. Project commands other than init expect the actual root when invoked from elsewhere.
 
