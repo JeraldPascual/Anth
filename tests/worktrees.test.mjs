@@ -219,4 +219,29 @@ describe('anth worktrees and clean lifecycle', () => {
     expect(rootHelp.stdout).toContain('worktrees');
     expect(rootHelp.stdout).toContain('clean');
   });
+
+  test('listWorktrees and cleanWorktree work on a Git root without .anth-project.json', () => {
+    const { root, runGit } = createFixtureProject();
+    rmSync(join(root, '.anth-project.json'));
+    runGit('add', '-u');
+    runGit('commit', '--no-verify', '-m', 'remove contract from main');
+
+    const wtPath = join(dirname(root), 'repo-uninit-wt');
+    runGit('worktree', 'add', '-b', 'feature/uninit-wt', wtPath, 'HEAD');
+
+    const listing = listWorktrees({ projectDir: root });
+    expect(listing.projectRoot).toBe(root);
+    expect(listing.count).toBe(2);
+    const linked = listing.worktrees.find(item => !item.isMain);
+    expect(linked.anth.status).toBe('uninitialized');
+
+    const preview = cleanWorktree({ projectDir: root, branch: 'feature/uninit-wt', dryRun: true });
+    expect(preview.removable).toBe(true);
+    expect(preview.blockers).toEqual([]);
+
+    const removed = cleanWorktree({ projectDir: root, branch: 'feature/uninit-wt', approve: true });
+    expect(removed.removed).toBe(true);
+    expect(removed.branchPreserved).toBe(true);
+    expect(existsSync(wtPath)).toBe(false);
+  });
 });
