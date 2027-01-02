@@ -1,0 +1,491 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="356" viewBox="0 0 1120 356" role="img" aria-label="Anth seven-character crew roster rendered as smooth skeuomorphic hardware figurines in dark plum, Petronas teal, and royal violet">
+  <defs>
+    <!-- Console enclosure material -->
+    <linearGradient id="console-shell" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1b0d31" />
+      <stop offset="12%" stop-color="#130824" />
+      <stop offset="88%" stop-color="#0d0519" />
+      <stop offset="100%" stop-color="#080210" />
+    </linearGradient>
+
+    <!-- Recessed satin pod well -->
+    <linearGradient id="pod-well" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#070210" />
+      <stop offset="18%" stop-color="#0e061c" />
+      <stop offset="85%" stop-color="#150a28" />
+      <stop offset="100%" stop-color="#1c0e34" />
+    </linearGradient>
+
+    <!-- Dark satin polymer base material -->
+    <linearGradient id="body-plum" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#3c2266" />
+      <stop offset="45%" stop-color="#241242" />
+      <stop offset="100%" stop-color="#120823" />
+    </linearGradient>
+
+    <!-- Brushed dark titanium for knobs, ears, rims -->
+    <linearGradient id="metal-dark" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#5d4685" />
+      <stop offset="45%" stop-color="#2d1d4a" />
+      <stop offset="100%" stop-color="#160c29" />
+    </linearGradient>
+
+    <!-- Brushed silver-lavender trim -->
+    <linearGradient id="metal-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d8cbf0" />
+      <stop offset="45%" stop-color="#7c65a8" />
+      <stop offset="100%" stop-color="#362259" />
+    </linearGradient>
+
+    <!-- Recessed piano-black curved glass visor -->
+    <linearGradient id="visor-glass" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#05020b" />
+      <stop offset="55%" stop-color="#120924" />
+      <stop offset="100%" stop-color="#21123d" />
+    </linearGradient>
+
+    <!-- Curved glass specular reflection -->
+    <linearGradient id="glass-sheen" x1="0%" y1="0%" x2="40%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Soft dome ceramic top sheen -->
+    <linearGradient id="ceramic-sheen" x1="25%" y1="0%" x2="65%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Individual tactile anodized/ceramic shell materials (Portfolio palette) -->
+    <linearGradient id="mat-planner" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#72f8f3" />
+      <stop offset="32%" stop-color="#00dfd8" />
+      <stop offset="78%" stop-color="#008c8a" />
+      <stop offset="100%" stop-color="#04474e" />
+    </linearGradient>
+
+    <linearGradient id="mat-designer" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#9ffad9" />
+      <stop offset="34%" stop-color="#38efad" />
+      <stop offset="78%" stop-color="#0d9b6f" />
+      <stop offset="100%" stop-color="#074d3b" />
+    </linearGradient>
+
+    <linearGradient id="mat-forge" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#d29eff" />
+      <stop offset="34%" stop-color="#a855f7" />
+      <stop offset="78%" stop-color="#6526ab" />
+      <stop offset="100%" stop-color="#311059" />
+    </linearGradient>
+
+    <linearGradient id="mat-pixel" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#b8ffe0" />
+      <stop offset="35%" stop-color="#5affb8" />
+      <stop offset="78%" stop-color="#14a86e" />
+      <stop offset="100%" stop-color="#095238" />
+    </linearGradient>
+
+    <linearGradient id="mat-sentinel" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#e9d2ff" />
+      <stop offset="34%" stop-color="#c084fc" />
+      <stop offset="78%" stop-color="#7c3ec4" />
+      <stop offset="100%" stop-color="#3d196b" />
+    </linearGradient>
+
+    <linearGradient id="mat-pitstop" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#55e8ba" />
+      <stop offset="34%" stop-color="#00a877" />
+      <stop offset="78%" stop-color="#00664a" />
+      <stop offset="100%" stop-color="#023629" />
+    </linearGradient>
+
+    <linearGradient id="mat-archivist" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#ba8cf5" />
+      <stop offset="34%" stop-color="#7e3cc9" />
+      <stop offset="78%" stop-color="#4c1d85" />
+      <stop offset="100%" stop-color="#220c40" />
+    </linearGradient>
+
+    <!-- Tactile anodized pill badges -->
+    <linearGradient id="pill-surface" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c184c" />
+      <stop offset="100%" stop-color="#180c2c" />
+    </linearGradient>
+
+    <!-- Soft physical shadows -->
+    <filter id="bot-shadow" x="-30%" y="-20%" width="160%" height="165%">
+      <feDropShadow dx="0" dy="9" stdDeviation="6.5" flood-color="#030108" flood-opacity="0.72" />
+    </filter>
+    <filter id="pill-shadow" x="-15%" y="-25%" width="130%" height="180%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#030108" flood-opacity="0.65" />
+    </filter>
+    <filter id="soft-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" />
+    </filter>
+
+    <clipPath id="console-clip">
+      <rect x="0" y="0" width="1120" height="356" rx="22" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#console-clip)">
+    <!-- Sculpted console tray background -->
+    <rect width="1120" height="356" fill="url(#console-shell)" />
+    <!-- Subtle lit upper bevel rim (physical light catch, not a wireframe border) -->
+    <path d="M22 1.2 H1098" stroke="#ffffff" stroke-opacity="0.13" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M22 354.8 H1098" stroke="#000000" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Header strip -->
+    <g transform="translate(30, 26)">
+      <!-- Tactile physical status jewel -->
+      <circle cx="9" cy="14" r="7.5" fill="#070210" />
+      <circle cx="9" cy="14" r="5" fill="url(#mat-planner)" />
+      <ellipse cx="7.4" cy="12" rx="2" ry="1.2" fill="#ffffff" fill-opacity="0.65" transform="rotate(-25 7.4 12)" />
+
+      <text x="27" y="19" fill="#f8fafc" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="0.4">Anth Crew Roster</text>
+      <text x="176" y="19" fill="#a89bc2" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="500">Interactive specialists backed by deterministic Bun verification</text>
+
+      <!-- Recessed physical command lozenge -->
+      <g filter="url(#pill-shadow)">
+        <rect x="938" y="1" width="122" height="26" rx="13" fill="url(#pill-surface)" />
+        <path d="M950 2 H1048" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1" stroke-linecap="round" />
+        <text x="999" y="18" text-anchor="middle" fill="#72f8f3" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="11" font-weight="600">anth crew</text>
+      </g>
+    </g>
+
+    <!-- ====================================================== -->
+    <!-- 1. PLANNER (#00dfd8 Petronas Teal)                      -->
+    <!-- ====================================================== -->
+    <g>
+      <!-- Debossed display well -->
+      <rect x="24" y="70" width="144" height="262" rx="18" fill="url(#pod-well)" />
+      <path d="M40 331.2 H152" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.2" stroke-linecap="round" />
+      <!-- Grounded pedestal shadow -->
+      <ellipse cx="96" cy="204" rx="34" ry="7" fill="#020006" fill-opacity="0.82" filter="url(#soft-blur)" />
+
+      <g transform="translate(96, 154)" filter="url(#bot-shadow)">
+        <!-- Sculpted teal radar beacon fin -->
+        <rect x="-5" y="-42" width="10" height="16" rx="5" fill="url(#metal-dark)" />
+        <circle cx="0" cy="-42" r="7.5" fill="url(#mat-planner)" />
+        <ellipse cx="-2.2" cy="-44.8" rx="2.8" ry="1.6" fill="#ffffff" fill-opacity="0.65" transform="rotate(-25 -2.2 -44.8)" />
+        <!-- Soft-touch shoulders -->
+        <path d="M-31 46 C-31 29 -19 23 0 23 C19 23 31 29 31 46 C31 49 28 51 24 51 L-24 51 C-28 51 -31 49 -31 46 Z" fill="url(#body-plum)" />
+        <path d="M-24 27 C-14 24 14 24 24 27" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <!-- Chest satin power button -->
+        <rect x="-12" y="34" width="24" height="7" rx="3.5" fill="#090314" />
+        <rect x="-9" y="35.8" width="18" height="3.4" rx="1.7" fill="url(#mat-planner)" />
+        <!-- Machined ear pods -->
+        <rect x="-36" y="-11" width="10" height="22" rx="5" fill="url(#metal-dark)" />
+        <rect x="26" y="-11" width="10" height="22" rx="5" fill="url(#metal-dark)" />
+        <!-- Sculpted anodized capsule head -->
+        <rect x="-31" y="-29" width="62" height="54" rx="20" fill="url(#mat-planner)" />
+        <!-- Ceramic top specular sheen -->
+        <path d="M-20 -25 C-8 -28 8 -28 20 -25 C24 -22 24 -14 14 -14 L-14 -14 C-24 -14 -24 -22 -20 -25 Z" fill="url(#ceramic-sheen)" />
+        <!-- Recessed dark-plum inner faceplate -->
+        <rect x="-25" y="-15" width="50" height="30" rx="13" fill="url(#visor-glass)" />
+        <!-- Curved glass diagonal reflection -->
+        <path d="M-21 -12 L8 -12 L-10 12 L-21 12 C-23 12 -24 9 -24 4 L-24 -6 C-24 -10 -23 -12 -21 -12 Z" fill="url(#glass-sheen)" />
+        <!-- Dual aqua optical lenses -->
+        <circle cx="-10.5" cy="0" r="6" fill="#00383b" />
+        <circle cx="-10.5" cy="0" r="4.4" fill="#00dfd8" />
+        <circle cx="-12" cy="-1.6" r="1.6" fill="#ffffff" fill-opacity="0.9" />
+        <circle cx="10.5" cy="0" r="6" fill="#00383b" />
+        <circle cx="10.5" cy="0" r="4.4" fill="#00dfd8" />
+        <circle cx="9" cy="-1.6" r="1.6" fill="#ffffff" fill-opacity="0.9" />
+      </g>
+
+      <text x="96" y="236" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700">Planner</text>
+      <text x="96" y="254" text-anchor="middle" fill="#b7aacf" font-family="'Segoe UI', system-ui, sans-serif" font-size="11">Clarify &amp; Spec</text>
+      <g filter="url(#pill-shadow)">
+        <rect x="48" y="269" width="96" height="24" rx="12" fill="url(#pill-surface)" />
+        <path d="M58 270 H134" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1" stroke-linecap="round" />
+        <text x="96" y="284.5" text-anchor="middle" fill="#72f8f3" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.4">NEON HIGH</text>
+      </g>
+      <circle cx="71" cy="312" r="4" fill="url(#mat-planner)" />
+      <text x="80" y="315.5" fill="#9a8db3" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9.5">#00dfd8</text>
+    </g>
+
+    <!-- ====================================================== -->
+    <!-- 2. DESIGNER (#38efad Mint Teal)                         -->
+    <!-- ====================================================== -->
+    <g>
+      <rect x="179" y="70" width="144" height="262" rx="18" fill="url(#pod-well)" />
+      <path d="M195 331.2 H307" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.2" stroke-linecap="round" />
+      <ellipse cx="251" cy="204" rx="34" ry="7" fill="#020006" fill-opacity="0.82" filter="url(#soft-blur)" />
+
+      <g transform="translate(251, 154)" filter="url(#bot-shadow)">
+        <!-- Twin sculpted ear rotary dials -->
+        <circle cx="-32" cy="-2" r="9.5" fill="url(#metal-dark)" />
+        <circle cx="-32" cy="-2" r="6" fill="url(#mat-designer)" />
+        <circle cx="-33.5" cy="-3.5" r="2" fill="#ffffff" fill-opacity="0.55" />
+        <circle cx="32" cy="-2" r="9.5" fill="url(#metal-dark)" />
+        <circle cx="32" cy="-2" r="6" fill="url(#mat-designer)" />
+        <circle cx="30.5" cy="-3.5" r="2" fill="#ffffff" fill-opacity="0.55" />
+        <!-- Molded chamfered top crown tab -->
+        <rect x="-15" y="-36" width="30" height="10" rx="5" fill="url(#metal-dark)" />
+        <rect x="-9" y="-34" width="18" height="4" rx="2" fill="url(#mat-designer)" />
+        <!-- Sculpted shoulders -->
+        <path d="M-29 46 C-29 30 -18 24 0 24 C18 24 29 30 29 46 C29 49 26 51 22 51 L-22 51 C-26 51 -29 49 -29 46 Z" fill="url(#body-plum)" />
+        <path d="M-22 27.5 C-12 24.5 12 24.5 22 27.5" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <!-- Tactile chevron toggle on chest -->
+        <path d="M-9 35 L0 42 L9 35" fill="none" stroke="#38efad" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Smooth ceramic beveled head -->
+        <rect x="-30" y="-28" width="60" height="53" rx="16" fill="url(#mat-designer)" />
+        <path d="M-20 -24 C-8 -27 8 -27 20 -24 C24 -21 24 -14 14 -14 L-14 -14 C-24 -14 -24 -21 -20 -24 Z" fill="url(#ceramic-sheen)" />
+        <!-- Deep sculpted glass screen -->
+        <rect x="-23" y="-14" width="46" height="28" rx="9" fill="url(#visor-glass)" />
+        <path d="M-20 -12 L6 -12 L-11 12 L-20 12 C-22 12 -22.5 9 -22.5 5 L-22.5 -7 C-22.5 -10 -22 -12 -20 -12 Z" fill="url(#glass-sheen)" />
+        <!-- Glowing rounded diamond optical sensors -->
+        <rect x="-15" y="-5" width="9.5" height="9.5" rx="2.5" fill="#38efad" transform="rotate(45 -10.25 -0.25)" />
+        <circle cx="-11.5" cy="-2" r="1.4" fill="#ffffff" fill-opacity="0.9" />
+        <rect x="5.5" y="-5" width="9.5" height="9.5" rx="2.5" fill="#38efad" transform="rotate(45 10.25 -0.25)" />
+        <circle cx="9" cy="-2" r="1.4" fill="#ffffff" fill-opacity="0.9" />
+      </g>
+
+      <text x="251" y="236" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700">Designer</text>
+      <text x="251" y="254" text-anchor="middle" fill="#b7aacf" font-family="'Segoe UI', system-ui, sans-serif" font-size="11">Arena &amp; Tickets</text>
+      <g filter="url(#pill-shadow)">
+        <rect x="203" y="269" width="96" height="24" rx="12" fill="url(#pill-surface)" />
+        <path d="M213 270 H289" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1" stroke-linecap="round" />
+        <text x="251" y="284.5" text-anchor="middle" fill="#9ffad9" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.4">NEON HIGH</text>
+      </g>
+      <circle cx="226" cy="312" r="4" fill="url(#mat-designer)" />
+      <text x="235" y="315.5" fill="#9a8db3" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9.5">#38efad</text>
+    </g>
+
+    <!-- ====================================================== -->
+    <!-- 3. FORGE (BE) (#a855f7 Electric Violet)                 -->
+    <!-- ====================================================== -->
+    <g>
+      <rect x="334" y="70" width="144" height="262" rx="18" fill="url(#pod-well)" />
+      <path d="M350 331.2 H462" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.2" stroke-linecap="round" />
+      <ellipse cx="406" cy="204" rx="36" ry="7" fill="#020006" fill-opacity="0.84" filter="url(#soft-blur)" />
+
+      <g transform="translate(406, 154)" filter="url(#bot-shadow)">
+        <!-- Chunky milled top handle block -->
+        <rect x="-18" y="-36" width="36" height="11" rx="5" fill="url(#metal-dark)" />
+        <path d="M-12 -34.5 H12" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.2" stroke-linecap="round" />
+        <!-- Heavy die-cast shoulders -->
+        <path d="M-34 46 C-34 29 -24 23 0 23 C24 23 34 29 34 46 C34 49 31 51 27 51 L-27 51 C-31 51 -34 49 -34 46 Z" fill="url(#body-plum)" />
+        <path d="M-26 26.8 C-14 24 14 24 26 26.8" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <!-- Recessed meter slot on chest -->
+        <rect x="-15" y="33" width="30" height="8" rx="4" fill="#070210" />
+        <rect x="-12" y="35.2" width="16" height="3.6" rx="1.8" fill="url(#mat-forge)" />
+        <circle cx="9.5" cy="37" r="2" fill="#00dfd8" />
+        <!-- Machined side bolt caps -->
+        <rect x="-36" y="-8" width="9" height="18" rx="4" fill="url(#metal-dark)" />
+        <rect x="27" y="-8" width="9" height="18" rx="4" fill="url(#metal-dark)" />
+        <!-- Milled anodized violet block head with generous fillets -->
+        <rect x="-31" y="-29" width="62" height="54" rx="13" fill="url(#mat-forge)" />
+        <path d="M-22 -25 H22 C25 -22 25 -15 16 -15 H-16 C-25 -15 -25 -22 -22 -25 Z" fill="url(#ceramic-sheen)" />
+        <!-- Deep armored recessed visor -->
+        <rect x="-24" y="-12" width="48" height="24" rx="7" fill="url(#visor-glass)" />
+        <path d="M-21 -10 L6 -10 L-9 10 L-21 10 C-23 10 -23.5 7 -23.5 4 L-23.5 -6 C-23.5 -9 -23 -10 -21 -10 Z" fill="url(#glass-sheen)" />
+        <!-- Twin sculpted power-cell core eyes -->
+        <rect x="-16.5" y="-5" width="11.5" height="9.5" rx="3.2" fill="#c084fc" />
+        <rect x="-14.5" y="-3.5" width="4.5" height="2.4" rx="1.2" fill="#ffffff" fill-opacity="0.8" />
+        <rect x="5" y="-5" width="11.5" height="9.5" rx="3.2" fill="#c084fc" />
+        <rect x="7" y="-3.5" width="4.5" height="2.4" rx="1.2" fill="#ffffff" fill-opacity="0.8" />
+        <!-- Embossed chin vents -->
+        <rect x="-12" y="16" width="9" height="3.2" rx="1.6" fill="#230b42" />
+        <rect x="3" y="16" width="9" height="3.2" rx="1.6" fill="#230b42" />
+      </g>
+
+      <text x="406" y="236" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700">Forge (BE)</text>
+      <text x="406" y="254" text-anchor="middle" fill="#b7aacf" font-family="'Segoe UI', system-ui, sans-serif" font-size="11">Backend Build</text>
+      <g filter="url(#pill-shadow)">
+        <rect x="358" y="269" width="96" height="24" rx="12" fill="url(#pill-surface)" />
+        <path d="M368 270 H444" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1" stroke-linecap="round" />
+        <text x="406" y="284.5" text-anchor="middle" fill="#d29eff" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.4">HELIUM MED</text>
+      </g>
+      <circle cx="381" cy="312" r="4" fill="url(#mat-forge)" />
+      <text x="390" y="315.5" fill="#9a8db3" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9.5">#a855f7</text>
+    </g>
+
+    <!-- ====================================================== -->
+    <!-- 4. PIXEL (FE) (#5affb8 Luminous Mint)                   -->
+    <!-- ====================================================== -->
+    <g>
+      <rect x="489" y="70" width="144" height="262" rx="18" fill="url(#pod-well)" />
+      <path d="M505 331.2 H617" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.2" stroke-linecap="round" />
+      <ellipse cx="561" cy="204" rx="34" ry="7" fill="#020006" fill-opacity="0.82" filter="url(#soft-blur)" />
+
+      <g transform="translate(561, 154)" filter="url(#bot-shadow)">
+        <!-- Three tactile physical keycap buttons on crown -->
+        <rect x="-20" y="-37" width="11" height="10" rx="3.5" fill="url(#mat-planner)" />
+        <rect x="-5.5" y="-40" width="11" height="12" rx="3.5" fill="url(#mat-pixel)" />
+        <rect x="9" y="-37" width="11" height="10" rx="3.5" fill="url(#mat-forge)" />
+        <!-- Smooth glossy rounded shoulders -->
+        <path d="M-29 46 C-29 30 -18 24 0 24 C18 24 29 30 29 46 C29 49 26 51 22 51 L-22 51 C-26 51 -29 49 -29 46 Z" fill="url(#body-plum)" />
+        <path d="M-22 27.5 C-12 24.5 12 24.5 22 27.5" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <!-- Three glossy physical palette dome buttons -->
+        <circle cx="-10" cy="38" r="3.6" fill="url(#mat-pixel)" />
+        <circle cx="0" cy="38" r="3.6" fill="url(#mat-planner)" />
+        <circle cx="10" cy="38" r="3.6" fill="url(#mat-forge)" />
+        <!-- Plump ceramic-mint handheld CRT head -->
+        <rect x="-32" y="-29" width="64" height="55" rx="22" fill="url(#mat-pixel)" />
+        <path d="M-20 -25 C-8 -28 8 -28 20 -25 C25 -21 25 -13 14 -13 L-14 -13 C-25 -13 -25 -21 -20 -25 Z" fill="url(#ceramic-sheen)" />
+        <!-- Recessed curved glass CRT screen -->
+        <rect x="-24" y="-18" width="48" height="33" rx="12" fill="url(#visor-glass)" />
+        <path d="M-20 -15 L10 -15 L-10 12 L-20 12 C-22.5 12 -23 9 -23 5 L-23 -10 C-23 -13 -22 -15 -20 -15 Z" fill="url(#glass-sheen)" />
+        <!-- Warm mint 4-point spark eyes + friendly smile -->
+        <path d="M-10.5 -10 L-8.3 -5 L-3.5 -2.8 L-8.3 -0.6 L-10.5 4.4 L-12.7 -0.6 L-17.5 -2.8 L-12.7 -5 Z" fill="#5affb8" />
+        <circle cx="-10.5" cy="-2.8" r="1.5" fill="#ffffff" fill-opacity="0.9" />
+        <path d="M10.5 -10 L12.7 -5 L17.5 -2.8 L12.7 -0.6 L10.5 4.4 L8.3 -0.6 L3.5 -2.8 L8.3 -5 Z" fill="#5affb8" />
+        <circle cx="10.5" cy="-2.8" r="1.5" fill="#ffffff" fill-opacity="0.9" />
+        <path d="M-5.5 7.2 Q0 11.2 5.5 7.2" fill="none" stroke="#5affb8" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <text x="561" y="236" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700">Pixel (FE)</text>
+      <text x="561" y="254" text-anchor="middle" fill="#b7aacf" font-family="'Segoe UI', system-ui, sans-serif" font-size="11">Frontend Build</text>
+      <g filter="url(#pill-shadow)">
+        <rect x="513" y="269" width="96" height="24" rx="12" fill="url(#pill-surface)" />
+        <path d="M523 270 H599" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1" stroke-linecap="round" />
+        <text x="561" y="284.5" text-anchor="middle" fill="#b8ffe0" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.4">HELIUM MED</text>
+      </g>
+      <circle cx="536" cy="312" r="4" fill="url(#mat-pixel)" />
+      <text x="545" y="315.5" fill="#9a8db3" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9.5">#5affb8</text>
+    </g>
+
+    <!-- ====================================================== -->
+    <!-- 5. SENTINEL (#c084fc Soft Lavender)                     -->
+    <!-- ====================================================== -->
+    <g>
+      <rect x="644" y="70" width="144" height="262" rx="18" fill="url(#pod-well)" />
+      <path d="M660 331.2 H772" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.2" stroke-linecap="round" />
+      <ellipse cx="716" cy="204" rx="34" ry="7" fill="#020006" fill-opacity="0.82" filter="url(#soft-blur)" />
+
+      <g transform="translate(716, 154)" filter="url(#bot-shadow)">
+        <!-- Molded dorsal security crest fin -->
+        <path d="M-7 -24 C-6 -37 -3 -42 0 -42 C3 -42 6 -37 7 -24 Z" fill="url(#mat-sentinel)" />
+        <!-- Shoulders + molded shield emblem -->
+        <path d="M-31 46 C-31 29 -20 23 0 23 C20 23 31 29 31 46 C31 49 28 51 24 51 L-24 51 C-28 51 -31 49 -31 46 Z" fill="url(#body-plum)" />
+        <path d="M-23 27 C-13 24 13 24 23 27" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <path d="M-8 31 L8 31 L8 39 C8 42.5 4 45 0 46.5 C-4 45 -8 42.5 -8 39 Z" fill="url(#mat-sentinel)" />
+        <!-- Sculpted ballistic-ceramic helmet -->
+        <path d="M-28 -12 C-28 -27 -16 -30 0 -30 C16 -30 28 -27 28 -12 L26 11 C25 21 12 26 0 26 C-12 26 -25 21 -26 11 Z" fill="url(#mat-sentinel)" />
+        <path d="M-19 -25 C-7 -28 7 -28 19 -25 C22 -21 22 -14 13 -14 H-13 C-22 -14 -22 -21 -19 -25 Z" fill="url(#ceramic-sheen)" />
+        <!-- Deep panoramic curved glass visor -->
+        <rect x="-24" y="-12" width="48" height="20" rx="10" fill="url(#visor-glass)" />
+        <path d="M-20 -10 L12 -10 L-4 7 L-20 7 C-22.5 7 -23 4 -23 0 L-23 -6 C-23 -9 -22 -10 -20 -10 Z" fill="url(#glass-sheen)" />
+        <!-- Single machined cyclops optical lens -->
+        <circle cx="0" cy="-2" r="8" fill="url(#metal-rim)" />
+        <circle cx="0" cy="-2" r="5.6" fill="#230b42" />
+        <circle cx="0" cy="-2" r="3.8" fill="#e9d2ff" />
+        <circle cx="-1.8" cy="-3.8" r="1.4" fill="#ffffff" />
+        <!-- Recessed chin vent -->
+        <rect x="-8" y="14" width="16" height="3.5" rx="1.75" fill="#2c124f" />
+      </g>
+
+      <text x="716" y="236" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700">Sentinel</text>
+      <text x="716" y="254" text-anchor="middle" fill="#b7aacf" font-family="'Segoe UI', system-ui, sans-serif" font-size="11">Audit &amp; Bro Diff</text>
+      <g filter="url(#pill-shadow)">
+        <rect x="668" y="269" width="96" height="24" rx="12" fill="url(#pill-surface)" />
+        <path d="M678 270 H754" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1" stroke-linecap="round" />
+        <text x="716" y="284.5" text-anchor="middle" fill="#e9d2ff" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.4">NEON MED/HI</text>
+      </g>
+      <circle cx="691" cy="312" r="4" fill="url(#mat-sentinel)" />
+      <text x="700" y="315.5" fill="#9a8db3" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9.5">#c084fc</text>
+    </g>
+
+    <!-- ====================================================== -->
+    <!-- 6. PITSTOP (#00a877 Deep Petronas)                      -->
+    <!-- ====================================================== -->
+    <g>
+      <rect x="799" y="70" width="144" height="262" rx="18" fill="url(#pod-well)" />
+      <path d="M815 331.2 H927" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.2" stroke-linecap="round" />
+      <ellipse cx="871" cy="204" rx="35" ry="7" fill="#020006" fill-opacity="0.82" filter="url(#soft-blur)" />
+
+      <g transform="translate(871, 154)" filter="url(#bot-shadow)">
+        <!-- Racing suit shoulders with inlaid Petronas stripes -->
+        <path d="M-32 46 C-31 29 -19 23 0 23 C19 23 31 29 32 46 C32 49 29 51 25 51 L-25 51 C-29 51 -32 49 -32 46 Z" fill="url(#body-plum)" />
+        <path d="M-24 27 C-14 24 14 24 24 27" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <rect x="-18" y="34" width="36" height="4" rx="2" fill="url(#mat-planner)" />
+        <rect x="-13" y="40.5" width="26" height="3.5" rx="1.75" fill="url(#mat-pitstop)" />
+        <!-- Glossy lacquered F1 racing helmet shell -->
+        <path d="M-29 -6 C-29 -27 -17 -33 0 -33 C17 -33 29 -27 29 -6 L30 10 C30 21 17 26 0 26 C-17 26 -30 21 -30 10 Z" fill="url(#mat-pitstop)" />
+        <!-- High-gloss paint sheen across crown -->
+        <path d="M-19 -27 C-7 -31 7 -31 19 -27 C23 -22 21 -15 11 -16 H-11 C-21 -15 -23 -22 -19 -27 Z" fill="url(#ceramic-sheen)" />
+        <!-- Subtle inlaid checkered livery strip across brow -->
+        <g opacity="0.88">
+          <rect x="-15" y="-21" width="6" height="4.5" rx="1" fill="#e2fef7" />
+          <rect x="-9" y="-21" width="6" height="4.5" rx="1" fill="#06382b" />
+          <rect x="-3" y="-21" width="6" height="4.5" rx="1" fill="#e2fef7" />
+          <rect x="3" y="-21" width="6" height="4.5" rx="1" fill="#06382b" />
+          <rect x="9" y="-21" width="6" height="4.5" rx="1" fill="#e2fef7" />
+        </g>
+        <!-- Deep smoked curved racing visor -->
+        <path d="M-25 -11 L25 -11 C25.5 -4 24 6 20 10 L-20 10 C-24 6 -25.5 -4 -25 -11 Z" fill="url(#visor-glass)" />
+        <path d="M-23 -9 L10 -9 L-6 9 L-19 9 C-22 6 -23.5 -2 -23 -9 Z" fill="url(#glass-sheen)" />
+        <!-- Crisp dual speed-chevron telemetry optics -->
+        <path d="M-15 -5 L-6 -1 L-15 3 Z" fill="#00dfd8" />
+        <path d="M15 -5 L6 -1 L15 3 Z" fill="#00dfd8" />
+        <!-- Sculpted racing chin intake -->
+        <rect x="-9" y="14.5" width="18" height="5" rx="2.5" fill="#052b21" />
+        <rect x="-6" y="16" width="12" height="2" rx="1" fill="#55e8ba" fill-opacity="0.7" />
+      </g>
+
+      <text x="871" y="236" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700">Pitstop</text>
+      <text x="871" y="254" text-anchor="middle" fill="#b7aacf" font-family="'Segoe UI', system-ui, sans-serif" font-size="11">Sign, PR &amp; CI</text>
+      <g filter="url(#pill-shadow)">
+        <rect x="823" y="269" width="96" height="24" rx="12" fill="url(#pill-surface)" />
+        <path d="M833 270 H909" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1" stroke-linecap="round" />
+        <text x="871" y="284.5" text-anchor="middle" fill="#55e8ba" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.4">HELIUM MED</text>
+      </g>
+      <circle cx="846" cy="312" r="4" fill="url(#mat-pitstop)" />
+      <text x="855" y="315.5" fill="#9a8db3" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9.5">#00a877</text>
+    </g>
+
+    <!-- ====================================================== -->
+    <!-- 7. ARCHIVIST (#7e3cc9 Deep Violet)                      -->
+    <!-- ====================================================== -->
+    <g>
+      <rect x="954" y="70" width="144" height="262" rx="18" fill="url(#pod-well)" />
+      <path d="M970 331.2 H1082" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.2" stroke-linecap="round" />
+      <ellipse cx="1026" cy="204" rx="34" ry="7" fill="#020006" fill-opacity="0.82" filter="url(#soft-blur)" />
+
+      <g transform="translate(1026, 154)" filter="url(#bot-shadow)">
+        <!-- Sculpted brushed-metallic orbital memory ring -->
+        <ellipse cx="0" cy="-35" rx="22" ry="6.2" fill="none" stroke="url(#metal-rim)" stroke-width="3.6" />
+        <circle cx="18" cy="-32.5" r="4.2" fill="url(#mat-planner)" />
+        <circle cx="16.8" cy="-33.8" r="1.3" fill="#ffffff" fill-opacity="0.8" />
+        <!-- Scholar shoulders -->
+        <path d="M-30 46 C-30 30 -18 24 0 24 C18 24 30 30 30 46 C30 49 27 51 23 51 L-23 51 C-27 51 -30 49 -30 46 Z" fill="url(#body-plum)" />
+        <path d="M-22 27.5 C-12 24.5 12 24.5 22 27.5" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <!-- Embossed ledger badge on chest -->
+        <rect x="-13" y="32" width="26" height="12" rx="4" fill="#110621" />
+        <rect x="-9" y="35.2" width="18" height="2.2" rx="1.1" fill="#c084fc" />
+        <rect x="-9" y="39.2" width="12" height="2.2" rx="1.1" fill="#00dfd8" />
+        <!-- Smooth rounded scholar-optic ceramic head -->
+        <rect x="-30" y="-27" width="60" height="53" rx="22" fill="url(#mat-archivist)" />
+        <path d="M-19 -23 C-7 -26 7 -26 19 -23 C23 -19 23 -12 13 -12 H-13 C-23 -12 -23 -19 -19 -23 Z" fill="url(#ceramic-sheen)" />
+        <!-- Recessed bridge housing -->
+        <rect x="-24" y="-12" width="48" height="24" rx="12" fill="url(#visor-glass)" />
+        <!-- Protruding machined twin binocular camera lenses -->
+        <circle cx="-11.5" cy="0" r="10.2" fill="url(#metal-rim)" />
+        <circle cx="-11.5" cy="0" r="7.4" fill="#090314" />
+        <circle cx="-11.5" cy="0" r="4.8" fill="url(#mat-archivist)" />
+        <circle cx="-11.5" cy="0" r="2.2" fill="#00dfd8" />
+        <circle cx="-14" cy="-2.6" r="1.7" fill="#ffffff" fill-opacity="0.88" />
+
+        <circle cx="11.5" cy="0" r="10.2" fill="url(#metal-rim)" />
+        <circle cx="11.5" cy="0" r="7.4" fill="#090314" />
+        <circle cx="11.5" cy="0" r="4.8" fill="url(#mat-archivist)" />
+        <circle cx="11.5" cy="0" r="2.2" fill="#00dfd8" />
+        <circle cx="9" cy="-2.6" r="1.7" fill="#ffffff" fill-opacity="0.88" />
+      </g>
+
+      <text x="1026" y="236" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700">Archivist</text>
+      <text x="1026" y="254" text-anchor="middle" fill="#b7aacf" font-family="'Segoe UI', system-ui, sans-serif" font-size="11">Memory &amp; Learn</text>
+      <g filter="url(#pill-shadow)">
+        <rect x="978" y="269" width="96" height="24" rx="12" fill="url(#pill-surface)" />
+        <path d="M988 270 H1064" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1" stroke-linecap="round" />
+        <text x="1026" y="284.5" text-anchor="middle" fill="#d29eff" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.4">NEON MED/HI</text>
+      </g>
+      <circle cx="1001" cy="312" r="4" fill="url(#mat-archivist)" />
+      <text x="1010" y="315.5" fill="#9a8db3" font-family="'Cascadia Mono', ui-monospace, Consolas, monospace" font-size="9.5">#7e3cc9</text>
+    </g>
+  </g>
+</svg>
