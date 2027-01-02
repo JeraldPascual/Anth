@@ -1,10 +1,4 @@
-```text
-┌─────────────────────────────────────────────────────────────────┐
-│    ___    _  _   _____   _  _                                   │
-│   / _ \  | \| | |_   _| | || |  Windows harness for AI agents   │
-│  /_/ \_\ |_|\_|   |_|   |_||_|  Portable skills · Bounded runs  │
-└─────────────────────────────────────────────────────────────────┘
-```
+![Pixel art landscape with mountains, pine trees, a reflective lake, and the seven Anth crew characters hiking single-file along the trail](assets/anth-banner.svg)
 
 A lightweight, dependency-free Windows harness for AI coding agents. Anth pairs **portable preferences and startup skills** with a **bounded task controller** that verifies agent edits against real project checks, enforces scope and Git boundaries, and recovers cleanly from interruptions.
 
